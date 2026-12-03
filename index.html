@@ -376,7 +376,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 
   function setSeason(i, e = 0, play = false) {
     st.s = i; st.e = e; st.ids = SEASONS[i].eps.map((x) => x[0]); chips(); list();
-    if (st.live && yt) { const id = st.ids[e]; yt.cueVideoById(id); // بيتجهّز بس، والتشغيل من زرار Play جوه المشغّل }
+    if (st.live && yt) { const id = st.ids[e]; yt.cueVideoById(id); /* بيتجهّز بس، والتشغيل من زرار Play جوه المشغّل */ }
   }
   function go(e) {
     const n = count(); if (e < 0 || e >= n) return;
