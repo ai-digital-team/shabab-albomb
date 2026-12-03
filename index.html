@@ -330,7 +330,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       b.setAttribute('aria-current', on); b.querySelector('.ix').textContent = on ? '▶' : +b.dataset.e + 1;
     });
     const cur = document.querySelector('.it[aria-current=true]');
-    if (cur) cur.scrollIntoView({ block: 'nearest' });
+    if (cur) { const L = $('list'), t = cur.offsetTop - L.offsetTop; if (t < L.scrollTop || t + cur.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = t - L.clientHeight / 2 + cur.offsetHeight / 2; } // بيحرّك القائمة بس، مش الصفحة
     const t = `شباب البومب ${S.n} | ` + epName(S, st.e);
     $('title').textContent = t; $('phT').textContent = t;
     $('plT').textContent = `شباب البومب ${S.n}`;
