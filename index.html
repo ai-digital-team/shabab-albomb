@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شباب البومب – كل المواسم والحلقات">
+<meta property="og:description" content="اتفرج على كل حلقات شباب البومب من قناة روتانا خليجية الرسمية.">
+<meta property="og:image" content="https://ai-digital-team.github.io/shabab-albomb/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ai-digital-team.github.io/shabab-albomb/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -142,6 +149,39 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .dots i{width:6px;height:6px;border-radius:3px;background:#555;transition:width .4s,background .4s}
 .dots i.on{width:22px;background:#fff}
 @media(prefers-reduced-motion:reduce){.card{transition:opacity .2s}}
+[hidden]{display:none!important}
+/* تقدّم المشاهدة */
+.th .pb{position:absolute;right:0;bottom:0;height:3px;background:var(--red)}
+.it.seen .tt::before{content:'✓ ';color:#3ea6ff}
+.sprog{height:3px;border-radius:2px;background:#3f3f3f;margin-top:8px;overflow:hidden}.sprog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+/* كمّل من حيث وقفت */
+.resume{position:relative;z-index:3;max-width:640px;margin:0 auto 18px;display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:rgba(33,33,33,.85);border:1px solid #3f3f3f;backdrop-filter:blur(8px)}
+.resume img{width:120px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:#333;flex:none}
+.resume .rb{flex:1;min-width:0}.resume small{color:#ff7a45;font-weight:600}.resume b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .rp{height:3px;background:#3f3f3f;border-radius:2px;margin-top:6px;overflow:hidden}.resume .rp i{display:block;height:100%;background:var(--red)}
+.resume .go{height:40px;padding:0 18px;border:0;border-radius:20px;background:#fff;color:#0f0f0f;font-weight:700;white-space:nowrap}
+.resume .x{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#aaa;font-size:20px}
+@media(max-width:600px){.resume{margin:0 12px 14px}.resume img{width:84px}}
+/* الحلقة التالية */
+.upnext{position:absolute;left:12px;bottom:64px;z-index:4;display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(15,15,15,.92);border:1px solid #3f3f3f;max-width:min(360px,80%);animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+.upnext img{width:96px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:#333;flex:none}
+.upnext small{color:#aaa;font-size:12px}.upnext b{display:block;font-size:13px;line-height:1.35}
+.upnext .ug{border:0;border-radius:16px;background:#fff;color:#0f0f0f;font-weight:700;padding:6px 12px;white-space:nowrap}
+.upnext .ux{border:0;background:transparent;color:#aaa;font-size:18px;width:28px;height:28px}
+/* الأكثر مشاهدة */
+.top10{max-width:1754px;margin:0 auto;padding:8px 24px 32px}
+.t10h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.t10h h2{margin:0;font-family:'Lalezar',sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tc{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;text-align:right;padding:0}
+.tc .rk{font-family:'Lalezar',sans-serif;font-size:96px;line-height:.8;width:78px;flex:none;text-align:center;color:#0f0f0f;-webkit-text-stroke:2px #5a5a5a;transition:-webkit-text-stroke-color .2s}
+.tc:hover .rk{-webkit-text-stroke-color:var(--red)}
+.tc .tb{position:relative;width:150px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#333;flex:none}
+.tc .tb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.tc:hover .tb img{transform:scale(1.08)}
+.tc .vw{position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.8);font-size:12px;font-weight:600}
+.tc .ti{padding-inline-start:8px}.tc .ti b{display:block;font-size:14px;line-height:1.4}.tc .ti small{color:#aaa;font-size:12px}
+.tnote{color:#717171;font-size:12px;margin:14px 0 0}
+@media(max-width:1000px){.top10{padding:8px 12px 24px}}
 </style>
 </head>
 <body>
@@ -164,10 +204,17 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 
 <section class="hero" aria-label="المواسم">
   <div class="glow" id="glow"></div>
+  <div class="resume" id="resume" hidden>
+    <img id="rImg" alt="">
+    <div class="rb"><small>كمّل من حيث وقفت</small><b id="rT"></b><div class="rp"><i id="rP"></i></div></div>
+    <button class="go" id="rGo" type="button">كمّل</button>
+    <button class="x" id="rX" type="button" aria-label="إخفاء">×</button>
+  </div>
   <div class="stage" id="stage" role="listbox" aria-label="اختار الموسم" tabindex="0"></div>
   <div class="hctl">
     <button class="nav" id="cPrev" type="button" aria-label="الموسم اللي قبله"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <button class="watch" id="cWatch" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#0f0f0f"/></svg><span id="cWatchT">شاهد الموسم</span></button>
+    <button class="nav" id="cRand" type="button" aria-label="اختار لي حلقة عشوائية" title="اختار لي حلقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg></button>
     <button class="nav" id="cNext" type="button" aria-label="الموسم اللي بعده"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
@@ -178,6 +225,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     <div class="player" id="pbox">
       <div class="ph" id="ph"><div><div class="big"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><b id="phT">الحلقة 1</b>مشغّل يوتيوب بيشتغل هنا بعد الرفع على GitHub Pages</div></div>
       <div id="yt"></div>
+      <div class="upnext" id="upnext" hidden><img id="unImg" alt=""><div><small>الحلقة التالية</small><b id="unT"></b></div><button class="ug" id="unGo" type="button">جهّزها</button><button class="ux" id="unX" type="button" aria-label="إخفاء">×</button></div>
     </div>
     <div class="info">
       <h1 id="title">شباب البومب</h1>
@@ -202,11 +250,12 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   </section>
 
   <aside class="side">
-    <div class="chips" id="chips" hidden></div>
+    <div class="chips" id="chips" style="margin-bottom:12px"></div>
     <div class="pl">
       <div class="plh">
         <h2 id="plT">شباب البومب</h2>
         <div class="m" id="plM"></div>
+        <div class="sprog"><i id="sprogI"></i></div>
         <div class="ctl">
           <button class="ib" id="loop" type="button" aria-pressed="false" aria-label="تكرار القائمة" title="تكرار القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
           <button class="ib" id="shuf" type="button" aria-pressed="false" aria-label="تشغيل عشوائي" title="تشغيل عشوائي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
@@ -216,6 +265,11 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     </div>
   </aside>
 </div>
+<section class="top10" id="top" aria-labelledby="topH">
+  <div class="t10h"><h2 id="topH">الأكثر مشاهدة</h2><div class="chips" id="tchips" role="group" aria-label="فلتر الموسم"></div></div>
+  <div class="tgrid" id="tlist"></div>
+  <p class="tnote" id="tnote"></p>
+</section>
 <footer>كل الحلقات معروضة من قناة روتانا خليجية الرسمية على يوتيوب</footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -299,6 +353,13 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   // أرقام يوتيوب (من stats.json اللي بيتحدّث كل يوم)
   const fmt = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
   const stat = (id) => st.stats && st.stats.videos && st.stats.videos[id];
+  // لقطة أرقام من صفحة البلاي ليست (تقريبية) لحد ما stats.json يشتغل
+  const SNAP = { date: '2026-12-03', v: {"ZGkq93z0Uu0": 6400000, "d6Fb16YGQgw": 21000000, "IYfo1QbB-eE": 60000000, "hpGAbCE0Yto": 35000000, "aehN-oJLFe0": 23000000, "lYM4SukLtdY": 35000000, "1WhoDQ-VIjk": 20000000, "rw2B2-p_G5Y": 3300000, "MFPlMxRHXRQ": 20000000, "iv1bd0au92Q": 2200000, "P0XbGjx7AOU": 1400000, "W2j36BQaOQM": 2000000, "iFT_ffmr16A": 57000000, "1oa2ax70npY": 71000000, "EoWxtcdVlRE": 3500000, "0fueUekaBiA": 49000000, "HJGWWip03_I": 49000000, "fXcb418rFb0": 26000000, "8AImz13U7Xk": 47000000, "NAts3zqiHkI": 3100000, "T_23yW14Iuc": 4600000, "fX014WFZGOY": 50000000, "6pwAYuLozW8": 46000000, "Axf0V576JNI": 36000000, "EIVVnBGDkn4": 2300000, "YlxNDXNOvKE": 7700000, "ccBHBvMBYOU": 30000000, "skGX39LTRBA": 18000000} };
+  const viewsOf = (id) => (stat(id) || {}).v || SNAP.v[id] || 0;
+  let prog = {}; try { prog = JSON.parse(localStorage.getItem('albomb-prog') || '{}'); } catch (_) {}
+  const saveProg = () => { try { localStorage.setItem('albomb-prog', JSON.stringify(prog)); } catch (_) {} };
+  const thumb = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+  const clock = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s2 = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s2}` : `${m}:${s2}`; };
   // اسم الحلقة: من قائمة الأسماء المكتوبة فوق، وإلا رقمها
   const epName = (S, i) => `الحلقة ${i + 1} – ${S.eps[i][1]}`;
 
@@ -318,7 +379,10 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       if (id) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.onerror = () => { im.remove(); const sp = document.createElement('span'); sp.textContent = i + 1; th.appendChild(sp); }; im.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`; th.appendChild(im); }
       else { const sp = document.createElement('span'); sp.textContent = i + 1; th.appendChild(sp); }
       b.querySelector('.tt').textContent = epName(S, i);
-      const sv = stat(id); b.querySelector('.cn').textContent = 'روتانا خليجية' + (sv ? ` · ${fmt(sv.v)} مشاهدة` : '');
+      const vv = viewsOf(id); b.querySelector('.cn').textContent = 'روتانا خليجية' + (vv ? ` · ${fmt(vv)} مشاهدة` : '');
+      const pr = id && prog[id];
+      if (pr && pr.d) { const bar = document.createElement('i'); bar.className = 'pb'; bar.style.width = (pr.w ? 100 : Math.min(100, pr.t / pr.d * 100)) + '%'; th.appendChild(bar); }
+      if (pr && pr.w) b.classList.add('seen');
       L.appendChild(b);
     }
     mark();
@@ -334,7 +398,9 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     const t = `شباب البومب ${S.n} | ` + epName(S, st.e);
     $('title').textContent = t; $('phT').textContent = t;
     $('plT').textContent = `شباب البومب ${S.n}`;
-    $('plM').textContent = `روتانا خليجية · ${st.e + 1} / ${n}`;
+    const seenN = st.ids.filter((v) => prog[v] && prog[v].w).length;
+    $('plM').textContent = `روتانا خليجية · ${st.e + 1} / ${n}` + (seenN ? ` · شفت ${seenN} من ${n}` : '');
+    $('sprogI').style.width = (seenN / n * 100) + '%';
     $('dMeta').textContent = `الموسم ${S.n} · ${S.year} · ${n} حلقة`;
     const sv = stat(id);
     $('vstats').hidden = !sv;
@@ -383,14 +449,18 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     } catch (_) {}
   }
 
-  function setSeason(i, e = 0, play = false) {
+  function setSeason(i, e = 0, play = false, t = 0) {
     st.s = i; st.e = e; st.ids = SEASONS[i].eps.map((x) => x[0]); chips(); list();
-    if (st.live && yt) { const id = st.ids[e]; yt.cueVideoById(id); /* بيتجهّز بس، والتشغيل من زرار Play جوه المشغّل */ }
+    cue(st.ids[e], t); /* بيتجهّز بس، والتشغيل من زرار Play جوه المشغّل */
+  }
+  function cue(id, t = 0) {
+    if (st.live && yt) yt.cueVideoById(t > 5 ? { videoId: id, startSeconds: Math.floor(t) } : id);
+    else st.startAt = t;
   }
   function go(e) {
     const n = count(); if (e < 0 || e >= n) return;
-    st.e = e; mark();
-    if (st.live && yt) yt.cueVideoById(st.ids[e]);
+    st.e = e; mark(); $('upnext').hidden = true;
+    cue(st.ids[e]);
   }
 
   // أحداث
@@ -402,20 +472,21 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   $('loop').onclick = (ev) => { st.loop = !st.loop; ev.currentTarget.setAttribute('aria-pressed', st.loop); toast(st.loop ? 'تكرار القائمة شغال' : 'التكرار اتقفل'); };
   $('shuf').onclick = (ev) => { st.shuf = !st.shuf; ev.currentTarget.setAttribute('aria-pressed', st.shuf); toast(st.shuf ? 'التشغيل العشوائي شغال' : 'التشغيل العشوائي اتقفل'); };
   $('share').onclick = async () => {
-    const url = location.href;
-    try { await navigator.clipboard.writeText(url); toast('اتنسخ لينك الحلقة'); } catch (_) { toast(url); }
+    let url = location.href.split('#')[0] + `#s${SEASONS[st.s].n}-e${st.e + 1}`;
+    try { const tt = st.live && yt ? Math.floor(yt.getCurrentTime()) : 0; if (tt > 5) url += `-t${tt}`; } catch (_) {}
+    try { await navigator.clipboard.writeText(url); toast(url.includes('-t') ? 'اتنسخ لينك الحلقة من الثانية دي' : 'اتنسخ لينك الحلقة'); } catch (_) { toast(url); }
   };
   $('search').addEventListener('submit', (ev) => { ev.preventDefault(); const v = parseInt($('q').value.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10); if (v >= 1 && v <= count()) { go(v - 1); $('q').value = ''; } else toast(`الموسم ده فيه ${count()} حلقة`); });
   document.addEventListener('keydown', (ev) => { if (ev.target.tagName === 'INPUT') return; if (ev.shiftKey && ev.key.toLowerCase() === 'n') go(st.e + 1); if (ev.shiftKey && ev.key.toLowerCase() === 'p') go(st.e - 1); });
 
   // البداية: من اللينك (#s6-e3) أو من آخر حلقة اتفرجت عليها
   let start = { s: 0, e: 0 }, resumed = false;
-  const m = location.hash.match(/^#s(\d+)-e(\d+)$/);
+  const m = location.hash.match(/^#s(\d+)-e(\d+)(?:-t(\d+))?$/);
   const find = (n) => SEASONS.findIndex((x) => x.n === n);
-  if (m && find(+m[1]) >= 0) start = { s: find(+m[1]), e: +m[2] - 1 };
+  if (m && find(+m[1]) >= 0) { start = { s: find(+m[1]), e: +m[2] - 1 }; st.startAt = +(m[3] || 0); }
   else { try { const last = JSON.parse(localStorage.getItem('albomb') || 'null'); if (last && find(last.s) >= 0 && last.e > 0) { start = { s: find(last.s), e: last.e }; resumed = true; } } catch (_) {} }
   setSeason(start.s, Math.max(0, start.e));
-  if (resumed) toast(`بنكمّل من الحلقة ${start.e + 1}`);
+
 
   // مشغّل يوتيوب الرسمي: المشاهدات بتتحسب للقناة
   window.onYouTubeIframeAPIReady = () => {
@@ -423,9 +494,10 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       host: 'https://www.youtube.com',
       playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
       events: {
-        onReady: () => { st.live = true; $('ph').hidden = true; yt.cueVideoById(st.ids[st.e]); },
+        onReady: () => { st.live = true; $('ph').hidden = true; const t0 = st.startAt || 0; st.startAt = 0; cue(st.ids[st.e], t0); },
         onStateChange: (ev) => {
-          if (ev.data !== 0) return; // الحلقة خلصت: شغّل اللي بعدها
+          if (ev.data !== 0) return; // الحلقة خلصت: جهّز اللي بعدها
+          const fid = st.ids[st.e]; prog[fid] = Object.assign(prog[fid] || { t: 0, d: 0 }, { w: true }); saveProg(); list(); $('upnext').hidden = true;
           const n = count();
           if (st.shuf) go(Math.floor(Math.random() * n));
           else if (st.e + 1 < n) go(st.e + 1);
@@ -620,7 +692,78 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     else if (ios) toast('من Safari دوس زرار المشاركة ↑ وبعدين «إضافة إلى الشاشة الرئيسية»');
   });
   addEventListener('appinstalled', () => { $('install').hidden = true; toast('اتنزّل التطبيق'); });
-  fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); } }).catch(() => {});
+
+  // ===== تقدّم المشاهدة + كمّل من حيث وقفت + الحلقة التالية =====
+  let unSkip = '';
+  setInterval(() => {
+    if (!st.live || !yt || !yt.getPlayerState || yt.getPlayerState() !== 1) return;
+    const id = st.ids[st.e], t = yt.getCurrentTime(), d = yt.getDuration(); if (!d) return;
+    const was = prog[id] && prog[id].w;
+    prog[id] = { t, d, w: was || t / d > .9 }; saveProg();
+    try { localStorage.setItem('albomb-last', JSON.stringify({ s: SEASONS[st.s].n, e: st.e, t: Math.floor(t) })); } catch (_) {}
+    const row = [...document.querySelectorAll('.it')].find((b) => b.dataset.id === id);
+    if (row) { let bar = row.querySelector('.pb'); if (!bar) { bar = document.createElement('i'); bar.className = 'pb'; row.querySelector('.th').appendChild(bar); } bar.style.width = Math.min(100, t / d * 100) + '%'; if (prog[id].w && !was) { row.classList.add('seen'); mark(); } }
+    const next = st.ids[st.e + 1];
+    const show = next && d - t < 20 && unSkip !== id;
+    if (show && $('upnext').hidden) { $('unImg').src = thumb(next); $('unT').textContent = epName(SEASONS[st.s], st.e + 1); }
+    $('upnext').hidden = !show;
+  }, 1000);
+  $('unGo').onclick = () => go(st.e + 1);
+  $('unX').onclick = () => { unSkip = st.ids[st.e]; $('upnext').hidden = true; };
+
+  const toPlayer = () => setTimeout(() => $('pbox').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), 150);
+  (function resumeBanner() {
+    let last = null; try { last = JSON.parse(localStorage.getItem('albomb-last') || 'null'); } catch (_) {}
+    if (!last || last.t < 20) return;
+    const si = find(last.s); if (si < 0) return;
+    const S = SEASONS[si], ep = S.eps[last.e]; if (!ep) return;
+    const pr = prog[ep[0]]; if (pr && pr.w) return;
+    $('rImg').src = thumb(ep[0]);
+    $('rT').textContent = `شباب البومب ${S.n} | ${epName(S, last.e)} · وقفت عند ${clock(last.t)}`;
+    if (pr && pr.d) $('rP').style.width = Math.min(100, last.t / pr.d * 100) + '%';
+    $('resume').hidden = false;
+    $('rGo').onclick = () => { setSeason(si, last.e, false, last.t); $('resume').hidden = true; toPlayer(); toast(`جاهزة من ${clock(last.t)}، دوس Play`); };
+    $('rX').onclick = () => { $('resume').hidden = true; try { localStorage.removeItem('albomb-last'); } catch (_) {} };
+  })();
+
+  // ===== اختار لي حلقة =====
+  $('cRand').onclick = () => {
+    const si = Math.floor(Math.random() * SEASONS.length), e = Math.floor(Math.random() * SEASONS[si].eps.length);
+    setSeason(si, e); const k = ALL.findIndex((a) => a.n === SEASONS[si].n); if (k >= 0) move(k, true);
+    paintPh(); toPlayer(); toast(`نصيبك: الموسم ${SEASONS[si].n} – ${epName(SEASONS[si], e)}`);
+    const r = $('cRand').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 36, 7);
+  };
+
+  // ===== الأكثر مشاهدة =====
+  let tSeason = 0;
+  function renderTop() {
+    const all = [];
+    SEASONS.forEach((S, si) => S.eps.forEach(([id], e) => { const v = viewsOf(id); if (v) all.push({ si, e, id, v }); }));
+    const have = SEASONS.map((S) => S.eps.some(([id]) => viewsOf(id)));
+    const tabs = [{ n: 0, l: 'كل المواسم' }].concat(SEASONS.filter((S, i) => have[i]).map((S) => ({ n: S.n, l: `الموسم ${S.n}` })));
+    if (!tabs.some((t) => t.n === tSeason)) tSeason = 0;
+    $('tchips').innerHTML = tabs.map((t) => `<button class="pill${t.n === tSeason ? ' on' : ''}" type="button" data-t="${t.n}" aria-pressed="${t.n === tSeason}">${t.l}</button>`).join('');
+    const top = all.filter((x) => !tSeason || SEASONS[x.si].n === tSeason).sort((a, b) => b.v - a.v).slice(0, 10);
+    const L = $('tlist'); L.textContent = '';
+    top.forEach((x, k) => {
+      const S = SEASONS[x.si], b = document.createElement('button');
+      b.className = 'tc'; b.type = 'button'; b.dataset.s = x.si; b.dataset.e = x.e;
+      b.innerHTML = '<span class="rk"></span><span class="tb"><img alt="" loading="lazy"><span class="vw"></span></span><span class="ti"><b></b><small></small></span>';
+      b.querySelector('.rk').textContent = k + 1;
+      b.querySelector('img').src = thumb(x.id);
+      b.querySelector('.vw').textContent = fmt(x.v) + ' مشاهدة';
+      b.querySelector('b').textContent = epName(S, x.e);
+      b.querySelector('small').textContent = `الموسم ${S.n} · ${S.year}`;
+      L.appendChild(b);
+    });
+    const live = st.stats && st.stats.updated;
+    $('tnote').textContent = live ? `الأرقام من يوتيوب · آخر تحديث ${new Date(st.stats.updated).toLocaleDateString('ar-EG')}` : 'أرقام تقريبية من يوتيوب يوم 3 ديسمبر 2026 · بتتحدّث لوحدها كل يوم بعد تفعيل مفتاح YouTube API';
+    $('top').hidden = !top.length;
+  }
+  $('tchips').addEventListener('click', (ev) => { const b = ev.target.closest('[data-t]'); if (b) { tSeason = +b.dataset.t; renderTop(); } });
+  $('tlist').addEventListener('click', (ev) => { const b = ev.target.closest('.tc'); if (!b) return; const si = +b.dataset.s; setSeason(si, +b.dataset.e); const k = ALL.findIndex((a) => a.n === SEASONS[si].n); if (k >= 0) move(k, true); paintPh(); toPlayer(); });
+  renderTop();
+  fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }
 </script>
