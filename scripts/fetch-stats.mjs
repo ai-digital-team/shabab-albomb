@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const KEY = process.env.YT_API_KEY;
-if (!KEY) { console.error('YT_API_KEY مش موجود في Secrets'); process.exit(1); }
+if (!KEY) { console.log('YT_API_KEY مش موجود في Secrets، الأرقام الحالية فضلت زي ما هي'); process.exit(0); }
 
 const html = readFileSync('index.html', 'utf8');
 const ids = [...new Set([...html.matchAll(/\["([\w-]{11})",\s*"/g)].map((m) => m[1]))];

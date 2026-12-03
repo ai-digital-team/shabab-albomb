@@ -404,7 +404,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     $('dMeta').textContent = `الموسم ${S.n} · ${S.year} · ${n} حلقة`;
     const sv = stat(id);
     $('vstats').hidden = !sv;
-    if (sv) $('vstats').innerHTML = `<b>${fmt(sv.v)}</b> مشاهدة · <b>${fmt(sv.l)}</b> لايك · <b>${fmt(sv.c)}</b> تعليق`;
+    if (sv) $('vstats').innerHTML = `<b>${fmt(sv.v)}</b> مشاهدة · <b>${fmt(sv.l)}</b> لايك` + (sv.c ? ` · <b>${fmt(sv.c)}</b> تعليق` : '');
     $('likeN').textContent = sv ? fmt(sv.l) : 'لايك';
     $('like').href = `https://www.youtube.com/watch?v=${encodeURIComponent(id || '')}`;
     if (st.stats && st.stats.videos) {
