@@ -376,12 +376,12 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 
   function setSeason(i, e = 0, play = false) {
     st.s = i; st.e = e; st.ids = SEASONS[i].eps.map((x) => x[0]); chips(); list();
-    if (st.live && yt) { const id = st.ids[e]; play ? yt.loadVideoById(id) : yt.cueVideoById(id); }
+    if (st.live && yt) { const id = st.ids[e]; yt.cueVideoById(id); // بيتجهّز بس، والتشغيل من زرار Play جوه المشغّل }
   }
   function go(e) {
     const n = count(); if (e < 0 || e >= n) return;
     st.e = e; mark();
-    if (st.live && yt) yt.loadVideoById(st.ids[e]);
+    if (st.live && yt) yt.cueVideoById(st.ids[e]);
   }
 
   // أحداث
@@ -578,7 +578,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   function watch() {
     const x = ALL[act];
     if (x.play < 0) { sfx.click(); toast(`الموسم ${x.n} هيتضاف قريب`); return; }
-    if (x.play !== st.s) { setSeason(x.play, 0, true); paintPh(); } else if (yt && st.live) yt.playVideo();
+    if (x.play !== st.s) { setSeason(x.play, 0, true); paintPh(); } 
     sfx.whoosh(); const r = $('cWatch').getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 40, 8);
     setTimeout(() => $('pbox').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), 250);
   }
