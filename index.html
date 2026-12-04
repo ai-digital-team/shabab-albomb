@@ -277,6 +277,13 @@ html{scroll-behavior:smooth}
 .snap{padding-top:24px}
 #snap .snapbox{max-width:1100px;margin:0 auto}
 @media(max-width:600px){.ptabs{top:calc(52px + env(safe-area-inset-top))}.ptab{flex:1;justify-content:center;padding:0 12px}}
+
+.snapwrap{position:relative;flex:0 1 416px;width:416px;max-width:100%}
+.snapwrap .snapframe{width:100%;display:block}
+.snapover{position:absolute;inset:0;border-radius:24px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;background:transparent;transition:background .2s}
+.snapover span{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;background:#FFFC00;color:#0f0f0f;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.snapover:hover{background:rgba(0,0,0,.12)}.snapover:hover span,.snapover:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.snapover span{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -401,9 +408,12 @@ html{scroll-behavior:smooth}
       <p>مقاطع ومشاهد جديدة من شباب البومب بتنزل على سناب شات. اتفرج عليها هنا، أو افتحها في التطبيق وتابع القناة عشان يوصلك كل جديد.</p>
       <div class="snapchips" id="snapchips" role="group" aria-label="قنوات سناب شات"></div>
       <a class="snapgo" id="snapGo" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="snapGoT">تابع على سناب شات</span></a>
-      <div class="snapnote">المقاطع بتتحدّث لوحدها من حساب سناب شات الرسمي، واللي بيدوس عليها بيتفرج من سناب شات نفسه.</div>
+      <div class="snapnote">المقاطع بتتحدّث لوحدها من حساب سناب شات الرسمي. دوس على أي حتة في الويدجت وهيفتحلك القناة في تطبيق سناب شات.</div>
     </div>
-    <iframe class="snapframe" id="snapFrame" title="شباب البومب على سناب شات" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="snapwrap">
+      <iframe class="snapframe" id="snapFrame" title="شباب البومب على سناب شات" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="snapover" id="snapOver" href="#" target="_blank" rel="noopener" aria-label="افتح القناة على سناب شات"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>افتح على سناب شات</span></a>
+    </div>
   </div>
 </section>
 <footer>كل المحتوى معروض من حسابات روتانا خليجية وشباب البومب الرسمية على يوتيوب وسناب شات</footer>
@@ -1076,7 +1086,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204171212';
+  const BUILD = '20261204171533';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
@@ -1098,7 +1108,7 @@ html{scroll-behavior:smooth}
     $('snapchips').innerHTML = SNAPCH.length > 1 ? SNAPCH.map((x, i) => `<button class="pill${i === snapI ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${i === snapI}">${esc(x.name)}</button>`).join('') : '';
     $('snapFrame').src = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}/embed`;
     $('snapFrame').title = `${c.name} على سناب شات`;
-    $('snapGo').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
+    $('snapGo').href = $('snapOver').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
     $('snapGoT').textContent = SNAPCH.length > 1 ? `تابع ${c.name} على سناب شات` : 'تابع على سناب شات';
   }
   $('snapchips').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { snapI = +b.dataset.i; renderSnap(); } });
