@@ -42,7 +42,7 @@ svg{flex:none}
 /* الهيدر */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(8px,env(safe-area-inset-top))!important;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;height:56px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;white-space:nowrap}
-.logo{width:34px;height:24px;border-radius:7px;background:var(--red);display:grid;place-items:center}
+.logo{flex:none;width:34px;height:24px;border-radius:7px;background:var(--red);display:grid;place-items:center}
 .search{flex:0 1 600px;display:flex;align-items:center;position:relative}
 .sbox{flex:1;position:relative;display:flex}
 .search input{flex:1;min-width:0;height:40px;padding-left:44px!important;border:1px solid #303030;border-left:0;border-radius:0 40px 40px 0;background:#121212;color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
@@ -219,6 +219,18 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 #mus[aria-pressed=false]{color:#717171}
 #mus.playing svg{animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
+
+.hact{display:flex;gap:8px;align-items:center;flex:none}
+@media(max-width:600px){
+  .top{gap:6px;padding-inline:10px!important}
+  .brand{font-size:17px;gap:6px;min-width:0;flex:1}
+  .logo{width:30px;height:21px}
+  .hact{gap:2px}
+  .hact .ib{width:38px;height:38px}
+  #install{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%}
+  #install .lbl{display:none}
+  .hsub{display:none}
+}
 </style>
 </head>
 <body>
@@ -237,11 +249,11 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     <div class="sres" id="sres" role="listbox" aria-label="نتايج البحث" hidden></div>
   </form>
   <button class="ib sopen" id="sopen" type="button" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-  <div style="display:flex;gap:8px;align-items:center">
-    <button class="pill" id="install" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>نزّل التطبيق</button>
+  <div class="hact">
+    <button class="pill" id="install" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="lbl">نزّل التطبيق</span></button>
     <button class="ib" id="mus" type="button" aria-pressed="true" aria-label="الموسيقى" title="الموسيقى"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="musX" d="M3 3l18 18" hidden/></svg></button>
     <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="الصوت" title="الصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path id="sndw" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
-    <a class="pill white" href="https://www.youtube.com/@khalejiatv?sub_confirmation=1" target="_blank" rel="noopener">اشتراك</a>
+    <a class="pill white hsub" href="https://www.youtube.com/@khalejiatv?sub_confirmation=1" target="_blank" rel="noopener">اشتراك</a>
   </div>
 </header>
 <canvas id="fx" aria-hidden="true"></canvas>
