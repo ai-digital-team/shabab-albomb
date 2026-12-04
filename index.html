@@ -287,12 +287,12 @@ html{scroll-behavior:smooth}
 
 .plats{display:flex;gap:clamp(18px,6vw,44px);justify-content:center;margin-bottom:6px}
 .plat{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;padding:6px}
-.plat .pic{width:clamp(92px,26vw,120px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.34,1.56,.64,1);animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+.plat .pic{width:clamp(64px,18vw,84px);aspect-ratio:1;border-radius:20px;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.34,1.56,.64,1);animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
 .plat .pic svg{width:52%;height:52%}
 .plat .pic.yt{background:#FF0033}
 .plat .pic.sc{background:#FFFC00;animation-delay:.08s}
 .plat:hover .pic,.plat:focus-visible .pic{transform:translateY(-4px) scale(1.06)}
-.plat b{font-size:17px;margin-top:6px}.plat small{font-size:14px;color:#e6e6e6;font-weight:600}
+.plat b{font-size:15px;margin-top:4px}.plat small{font-size:13px;color:#e6e6e6;font-weight:600}
 .splash .bg{background-image:linear-gradient(135deg,#3a0610,#0b0b0d 55%,#3a3500)!important;filter:none!important;transform:none!important}
 .plat:focus-visible{outline:none}.plat:focus-visible .pic{outline:3px solid #fff;outline-offset:4px}
 </style>
@@ -428,11 +428,10 @@ html{scroll-behavior:smooth}
       <p>مقاطع ومشاهد جديدة من شباب البومب بتنزل على سناب شات. اتفرج عليها هنا، أو افتحها في التطبيق وتابع القناة عشان يوصلك كل جديد.</p>
       <div class="snapchips" id="snapchips" role="group" aria-label="قنوات سناب شات"></div>
       <a class="snapgo" id="snapGo" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="snapGoT">تابع على سناب شات</span></a>
-      <div class="snapnote">المقاطع بتتحدّث لوحدها من حساب سناب شات الرسمي. دوس على أي حتة في الويدجت وهيفتحلك القناة في تطبيق سناب شات.</div>
+      <div class="snapnote">المقاطع بتتحدّث لوحدها من حساب سناب شات الرسمي. قلّب بين Stories وSpotlight جوه الويدجت، أو افتح القناة كاملة في تطبيق سناب شات.</div>
     </div>
     <div class="snapwrap">
       <iframe class="snapframe" id="snapFrame" title="شباب البومب على سناب شات" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <a class="snapover" id="snapOver" href="#" target="_blank" rel="noopener" aria-label="افتح القناة على سناب شات"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>افتح على سناب شات</span></a>
     </div>
   </div>
 </section>
@@ -1107,7 +1106,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204171737';
+  const BUILD = '20261204171934';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
@@ -1129,7 +1128,7 @@ html{scroll-behavior:smooth}
     $('snapchips').innerHTML = SNAPCH.length > 1 ? SNAPCH.map((x, i) => `<button class="pill${i === snapI ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${i === snapI}">${esc(x.name)}</button>`).join('') : '';
     $('snapFrame').src = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}/embed`;
     $('snapFrame').title = `${c.name} على سناب شات`;
-    $('snapGo').href = $('snapOver').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
+    $('snapGo').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
     $('snapGoT').textContent = SNAPCH.length > 1 ? `تابع ${c.name} على سناب شات` : 'تابع على سناب شات';
   }
   $('snapchips').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { snapI = +b.dataset.i; renderSnap(); } });
