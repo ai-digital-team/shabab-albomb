@@ -921,7 +921,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   fetch('comments.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.comments = j; renderComments(); } }).catch(() => {});
 
   // ===== موسيقى خلفية خفيفة: بتلوب، وبتقف لوحدها لما حلقة تشتغل =====
-  const MUSIC_VOL = 0.16;
+  const MUSIC_VOL = 0.11;
   let musOn = true; try { musOn = localStorage.getItem('albomb-mus') !== '0'; } catch (_) {}
   let musBuf = null, musSrc = null, musGain = null, ducked = false, musStarted = false;
   const paintMus = () => { $('mus').setAttribute('aria-pressed', musOn); $('musX').hidden = musOn; $('mus').classList.toggle('playing', musOn && musStarted && !ducked); };
@@ -932,7 +932,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       if (!musBuf) musBuf = await a.decodeAudioData(await (await fetch('music.mp3')).arrayBuffer());
       musGain = a.createGain(); musGain.gain.value = 0; musGain.connect(a.destination);
       musSrc = a.createBufferSource(); musSrc.buffer = musBuf; musSrc.loop = true;
-      musSrc.loopStart = 0.026; musSrc.loopEnd = Math.min(musBuf.duration, 0.026 + 20.8695); // لوب من غير قطع
+      musSrc.loopStart = 0.026; musSrc.loopEnd = Math.min(musBuf.duration, 0.026 + 15.4839); // لوب من غير قطع
       musSrc.connect(musGain); musSrc.start(0, 0.026);
       fadeMusic();
     } catch (_) { musStarted = false; }
