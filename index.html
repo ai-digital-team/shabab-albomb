@@ -262,6 +262,9 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .snapnote{margin-top:14px;color:#8a8a8a;font-size:12px}
 .snapframe{flex:0 1 416px;width:416px;max-width:100%;height:692px;border:0;border-radius:24px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative}
 @media(max-width:600px){.snap{padding:8px 12px 28px}.snapframe{height:620px}}
+.snapjump{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:20px;background:#FFFC00;color:#0f0f0f;font-weight:700;font-size:14px}
+.snapjump:hover{filter:brightness(.95)}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -314,6 +317,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     <button class="nav" id="cNext" type="button" aria-label="الموسم اللي بعده"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
+  <div style="display:flex;justify-content:center;margin-top:16px"><a class="snapjump" href="#snap">شوف شباب البومب على سناب شات ↓</a></div>
 </section>
 
 <div class="page" id="page">
@@ -1052,7 +1056,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204170659';
+  const BUILD = '20261204171023';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
