@@ -265,6 +265,18 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .snapjump{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:20px;background:#FFFC00;color:#0f0f0f;font-weight:700;font-size:14px}
 .snapjump:hover{filter:brightness(.95)}
 html{scroll-behavior:smooth}
+
+/* تابات المنصّات: يوتيوب وسناب شات */
+.ptabs{position:sticky;top:56px;z-index:6;display:flex;justify-content:center;gap:8px;padding:10px 12px;background:rgba(15,15,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+.ptab{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:22px;border:1px solid #333;background:#1c1c1c;color:#f1f1f1;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ptab:hover{background:#272727}
+.ptab.on{background:#f1f1f1;color:#0f0f0f;border-color:#f1f1f1}
+#tabSC.on{background:#FFFC00;border-color:#FFFC00}
+.scdot{width:18px;height:18px;border-radius:5px;background:#FFFC00;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
+#tabSC.on .scdot{background:#0f0f0f}
+.snap{padding-top:24px}
+#snap .snapbox{max-width:1100px;margin:0 auto}
+@media(max-width:600px){.ptabs{top:calc(52px + env(safe-area-inset-top))}.ptab{flex:1;justify-content:center;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -301,6 +313,11 @@ html{scroll-behavior:smooth}
 </header>
 <canvas id="fx" aria-hidden="true"></canvas>
 
+<nav class="ptabs" id="ptabs" role="tablist" aria-label="المنصّات">
+  <button class="ptab on" id="tabYT" role="tab" aria-selected="true" aria-controls="ytArea" type="button"><svg width="22" height="16" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4.5" fill="#FF0033"/><path d="M9.5 4.8l6 3.7-6 3.7z" fill="#fff"/></svg>يوتيوب</button>
+  <button class="ptab" id="tabSC" role="tab" aria-selected="false" aria-controls="snap" type="button"><span class="scdot" aria-hidden="true"></span>سناب شات</button>
+</nav>
+<div id="ytArea" role="tabpanel" aria-labelledby="tabYT">
 <section class="hero" aria-label="المواسم">
   <div class="glow" id="glow"></div>
   <div class="resume" id="resume" hidden>
@@ -317,7 +334,6 @@ html{scroll-behavior:smooth}
     <button class="nav" id="cNext" type="button" aria-label="الموسم اللي بعده"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
-  <div style="display:flex;justify-content:center;margin-top:16px"><a class="snapjump" href="#snap">شوف شباب البومب على سناب شات ↓</a></div>
 </section>
 
 <div class="page" id="page">
@@ -369,7 +385,15 @@ html{scroll-behavior:smooth}
     </div>
   </aside>
 </div>
-<section class="snap" id="snap" aria-labelledby="snapH">
+
+
+<section class="top10" id="top" aria-labelledby="topH">
+  <div class="t10h"><h2 id="topH">الأكثر مشاهدة</h2><div class="chips" id="tchips" role="group" aria-label="فلتر الموسم"></div></div>
+  <div class="tgrid" id="tlist"></div>
+  <p class="tnote" id="tnote"></p>
+</section>
+</div>
+<section class="snap" id="snap" role="tabpanel" aria-labelledby="tabSC" hidden>
   <div class="snapbox">
     <div class="snapinfo">
       <span class="tag">Snapchat</span>
@@ -382,16 +406,12 @@ html{scroll-behavior:smooth}
     <iframe class="snapframe" id="snapFrame" title="شباب البومب على سناب شات" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 </section>
-<section class="top10" id="top" aria-labelledby="topH">
-  <div class="t10h"><h2 id="topH">الأكثر مشاهدة</h2><div class="chips" id="tchips" role="group" aria-label="فلتر الموسم"></div></div>
-  <div class="tgrid" id="tlist"></div>
-  <p class="tnote" id="tnote"></p>
-</section>
-<footer>كل الحلقات معروضة من قناة روتانا خليجية الرسمية على يوتيوب</footer>
+<footer>كل المحتوى معروض من حسابات روتانا خليجية وشباب البومب الرسمية على يوتيوب وسناب شات</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
+  const START_SNAP = location.hash === '#snapchat';
   // لإضافة موسم: رقمه، السنة، عدد الحلقات، وكود البلاي ليست (اللي بعد list=)
   // كل موسم: رقمه، السنة، كود البلاي ليست، والحلقات بالترتيب [كود الفيديو، اسم الحلقة] زي ما هي على يوتيوب
   const SEASONS = [
@@ -1056,7 +1076,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204171023';
+  const BUILD = '20261204171212';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
@@ -1083,6 +1103,20 @@ html{scroll-behavior:smooth}
   }
   $('snapchips').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { snapI = +b.dataset.i; renderSnap(); } });
   renderSnap();
+
+  // ===== تابات يوتيوب / سناب شات =====
+  function showTab(t) {
+    const sc = t === 'snap';
+    $('ytArea').hidden = sc; $('snap').hidden = !sc;
+    $('tabYT').classList.toggle('on', !sc); $('tabSC').classList.toggle('on', sc);
+    $('tabYT').setAttribute('aria-selected', !sc); $('tabSC').setAttribute('aria-selected', sc);
+    if (sc) { try { if (st.live && yt && yt.getPlayerState() === 1) yt.pauseVideo(); } catch (_) {} try { history.replaceState(null, '', '#snapchat'); } catch (_) {} }
+    else mark();
+    scrollTo({ top: 0, behavior: 'auto' });
+  }
+  $('tabYT').onclick = () => showTab('yt');
+  $('tabSC').onclick = () => showTab('snap');
+  if (START_SNAP) showTab('snap');
   fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }
