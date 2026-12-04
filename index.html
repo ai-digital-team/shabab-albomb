@@ -295,6 +295,20 @@ html{scroll-behavior:smooth}
 .plat b{font-size:15px;margin-top:4px}.plat small{font-size:13px;color:#e6e6e6;font-weight:600}
 .splash .bg{background-image:linear-gradient(135deg,#3a0610,#0b0b0d 55%,#3a3500)!important;filter:none!important;transform:none!important}
 .plat:focus-visible{outline:none}.plat:focus-visible .pic{outline:3px solid #fff;outline-offset:4px}
+
+/* شريط السنابات المتحرك */
+.sstrip{max-width:1100px;margin:0 auto 22px}
+.ssh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 4px}
+.ssh h3{margin:0;font-family:'Lalezar',sans-serif;font-weight:400;font-size:28px}
+.ssh a{color:#FFFC00;font-weight:700;font-size:14px}
+.ssview{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);touch-action:pan-y}
+.sstrack{display:flex;gap:12px;width:max-content;will-change:transform}
+.sc1{position:relative;flex:none;width:150px;aspect-ratio:162/229;border-radius:16px;overflow:hidden;background:#FFFC00;color:#fff;display:block;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .25s}
+.sc1:hover{transform:translateY(-4px) scale(1.03)}
+.sc1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc1 span{position:absolute;inset:auto 0 0 0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:13px;line-height:1.4;text-align:right}
+.sc1.noimg span{inset:0;display:grid;place-items:center;background:none;color:#0f0f0f;text-align:center;font-size:15px}
+@media(max-width:600px){.sc1{width:120px}}
 </style>
 </head>
 <body>
@@ -421,6 +435,10 @@ html{scroll-behavior:smooth}
 </section>
 </div>
 <section class="snap" id="snap" role="tabpanel" aria-labelledby="tabSC" hidden>
+  <div class="sstrip" id="sstrip" aria-label="سنابات شباب البومب">
+    <div class="ssh"><h3>كل السنابات</h3><a href="https://www.snapchat.com/add/shababalbomba" target="_blank" rel="noopener" id="ssAll">شوف الكل على سناب ↗</a></div>
+    <div class="ssview"><div class="sstrack" id="sstrack"></div></div>
+  </div>
   <div class="snapbox">
     <div class="snapinfo">
       <span class="tag">Snapchat</span>
@@ -1107,7 +1125,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204172247';
+  const BUILD = '20261204172543';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
@@ -1148,6 +1166,39 @@ html{scroll-behavior:smooth}
   $('tabYT').onclick = () => showTab('yt');
   $('tabSC').onclick = () => showTab('snap');
   if (START_SNAP) showTab('snap');
+
+  // ===== شريط السنابات المتحرك: بيلف لوحده، ويقف لما تلمسه، والدوسة بتفتح القناة =====
+  const SNAPS = [["يستحي من أبوه لأنه قصير😔", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQVpiU3BBR05wWW5QVmxrMHJ5NVhSLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTHlmdHRnR1NBUlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["العطسة أيام الديناصورات", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvRE1VNW12bkdTS2dhcVZNcnlpd3Q1LjQxMC5JUlpYU09ZP21vPUdqUWFDaklDQkg1SUJWQmVZQUZReFFGYUVFUm1UR0Z5WjJWVWFIVnRZbTVoYVd5aUFSQUltZ01pQ3hJQUtnZEpVbHBZVTA5WiZ1Yz05NA"], ["عطسة وحيد", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvMGFhWDVRbWltYm5oUTM1YkExa2VLLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDS2E0cTlnR1NBTlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["وش أكثر شيء ندمت عليه؟ 😂😂", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvNEI4MGdjTGxoeEZVM0JnR1JCTzl5LjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDUG43cGRnR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["السواق سحب على عامر 😱", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvbzNoMVdLM2Mzekhpd0hvVXJrdmNELjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTHIzcGRnR1NBUlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["الشباب متورطين مع عصابة هنود 😱", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvcWhhQjBlcTJScjNJVm5NejU2bnBHLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTl9qbTlnR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["ليلة سرقة صالح 😱", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvOU1LRkZrVVNmb1Q3RTB0eElMTlFWLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDSjdibTlnR1NBTlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["الجدول مع عامر غير 😂", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvektvaU9iUXJKeU15aFBlWWMxdXluLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDSkxjbGRnR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["والله قوية يا عموري 😂", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvOHdOYU05UGc5RnJFdUN1WlozOFZyLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDSnlia2RnR1NBUlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["كيف تعامل زوجها كذا🤐", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQkdNUm5aRm9rNkRQblJPUHAwYWJZLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTi1Ua2RnR1NBTlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["ليلة خطف ياسر 😱", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvUVRBMjY3NjB3NWwyV1lDRVdxb1RRLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTGpTaTlnR1NBVlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["سليمان واقع بمصيبة 😱", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvWXJ5THpTVWxORWhNWWRQOEc2YmhmLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTmVXZ2RnR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["أحلى مفاجأة 😂😂", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvaGxQMkNubTY2c3hOMEptcnB3T1JsLjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDTmlPZ2RnR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"], ["خطة الرعب انكشفت! 😂", "aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvaUEyVTZCcTltT2doUnRwMXZtMWE3LjQxMC5JUlpYU09ZP21vPUdqNGFGRElCQkRvQmZrSUdDSVh1LTljR1NBSlFYbUFCVU1VQldoQkVaa3hoY21kbFZHaDFiV0p1WVdsc29nRVFDSm9ESWdzU0FDb0hTVkphV0ZOUFdRJTNEJTNEJnVjPTk0"]];
+  (function snapStrip() {
+    const tr = $('sstrack'), view = tr.parentElement;
+    const url = () => `https://www.snapchat.com/add/${encodeURIComponent(SNAPCH[snapI].user)}`;
+    const card = ([t, b]) => {
+      const a = document.createElement('a'); a.className = 'sc1'; a.href = url(); a.target = '_blank'; a.rel = 'noopener';
+      const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+      im.onerror = () => { im.remove(); a.classList.add('noimg'); };
+      im.src = `https://cf-st.sc-cdn.net/aps/bolt_web/${b}._RS324,458_FMwebp_QL50`;
+      const sp = document.createElement('span'); sp.textContent = t;
+      a.append(im, sp); return a;
+    };
+    SNAPS.concat(SNAPS).forEach((x) => tr.appendChild(card(x)));   // نسختين عشان اللف يبقى من غير قطع
+    let x = 0, last = 0, paused = false, idle = 0;
+    const half = () => tr.scrollWidth / 2;
+    function step(t) {
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      if (!paused && !calm && Date.now() > idle && !$('snap').hidden) { x += 40 * dt; if (x >= half()) x -= half(); }
+      tr.style.transform = `translate3d(${x}px,0,0)`;   // RTL: بيتحرك ناحية اليمين
+      requestAnimationFrame(step);
+    }
+    view.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+    view.addEventListener('pointerleave', () => { paused = false; });
+    // سحب بالصباع أو الماوس
+    let d = null;
+    view.addEventListener('pointerdown', (e) => { d = { sx: e.clientX, x0: x, moved: false }; idle = Date.now() + 2500; });
+    view.addEventListener('pointermove', (e) => { if (!d) return; const dx = e.clientX - d.sx; if (Math.abs(dx) > 6) d.moved = true; if (d.moved) { x = d.x0 + dx; const h = half(); x = ((x % h) + h) % h; idle = Date.now() + 2500; } });
+    view.addEventListener('pointerup', () => { setTimeout(() => d = null, 0); });
+    view.addEventListener('click', (e) => { if (d && d.moved) { e.preventDefault(); } }, true);
+    requestAnimationFrame(step);
+  })();
   fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }
