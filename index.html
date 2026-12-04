@@ -284,14 +284,34 @@ html{scroll-behavior:smooth}
 .snapover span{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;background:#FFFC00;color:#0f0f0f;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .snapover:hover{background:rgba(0,0,0,.12)}.snapover:hover span,.snapover:focus-visible span{opacity:1;transform:none}
 @media(hover:none){.snapover span{opacity:1;transform:none}}
+
+.plats{display:flex;gap:clamp(18px,6vw,44px);justify-content:center;margin-bottom:6px}
+.plat{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;padding:6px}
+.plat .pic{width:clamp(92px,26vw,120px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.34,1.56,.64,1);animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+.plat .pic svg{width:52%;height:52%}
+.plat .pic.yt{background:#FF0033}
+.plat .pic.sc{background:#FFFC00;animation-delay:.08s}
+.plat:hover .pic,.plat:focus-visible .pic{transform:translateY(-4px) scale(1.06)}
+.plat b{font-size:17px;margin-top:6px}.plat small{font-size:14px;color:#e6e6e6;font-weight:600}
+.splash .bg{background-image:linear-gradient(135deg,#3a0610,#0b0b0d 55%,#3a3500)!important;filter:none!important;transform:none!important}
+.plat:focus-visible{outline:none}.plat:focus-visible .pic{outline:3px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="spT" hidden>
   <div class="bg"></div><div class="gl"></div>
   <div class="in">
-    <img src="posters/welcome.jpg" alt="شباب البومب">
     <h2 id="spT" class="sr-only">شباب البومب</h2>
+    <div class="plats">
+      <button class="plat" id="spYT" type="button">
+        <span class="pic yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2l9.5 5.8-9.5 5.8z" fill="#fff"/></svg></span>
+        <b>شباب البومب</b><small>يوتيوب</small>
+      </button>
+      <button class="plat" id="spSC" type="button">
+        <span class="pic sc"><svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></span>
+        <b>شباب البومب</b><small>سناب شات</small>
+      </button>
+    </div>
     <p>كل المواسم والحلقات من قناة روتانا خليجية</p>
     <button class="go2" id="spGo" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#0f0f0f"/></svg>يلا نتفرج</button>
   </div>
@@ -1078,15 +1098,16 @@ html{scroll-behavior:smooth}
       setTimeout(() => { sp.hidden = true; }, 520);
     };
     const enter = () => { const a = audio(); if (a) a.resume(); if (musOn) musicStart(); fadeMusic(); close(); };
-    $('spGo').addEventListener('click', enter);
-    sp.addEventListener('click', (e) => { if (e.target === sp || e.target.closest('.in')) enter(); });
+    $('spGo').addEventListener('click', () => { enter(); showTab('yt'); });
+    $('spYT').addEventListener('click', () => { enter(); showTab('yt'); });
+    $('spSC').addEventListener('click', () => { enter(); showTab('snap'); });
+    sp.addEventListener('click', (e) => { if (e.target === sp) enter(); });
     // لو المتصفح سمح بالصوت لوحده (تطبيق متسطّب أو زائر دايم)، الشاشة بتختفي لوحدها
     setTimeout(() => { const a = audio(); if (a && a.state === 'running') close(); }, 700);
-    $('spGo').focus();
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204171533';
+  const BUILD = '20261204171737';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
