@@ -310,7 +310,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       <div class="vstats" id="vstats" hidden></div>
       <div class="bar">
         <div class="ch">
-          <img class="av" src="icons/khalejia.png" alt="روتانا خليجية">
+          <img class="av" src="icons/khalejia.png?v=2" alt="روتانا خليجية">
           <div><b>روتانا خليجية</b><small>القناة الرسمية</small></div>
           <a class="pill white" href="https://www.youtube.com/@khalejiatv?sub_confirmation=1" target="_blank" rel="noopener">اشتراك</a>
         </div>
@@ -685,7 +685,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       <span class="art" style="background-color:${x.hue}${x.poster ? `;background-image:url('${x.poster}')` : ''}"></span>
       ${x.poster ? '' : `<span class="num">${x.n}</span>`}
       <span class="shade"></span>
-      <img class="badge" src="icons/khalejia.png" alt="">
+      <img class="badge" src="icons/khalejia.png?v=2" alt="">
       <span class="rate">${x.n}<small>موسم</small></span>
       ${x.play < 0 ? '<span class="soon">قريباً</span>' : ''}
       <span class="meta">${x.poster ? '' : `<b>شباب البومب ${x.n}</b>`}<span>رمضان ${x.y}</span><span>${x.e} حلقة</span></span>
@@ -1019,6 +1019,18 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     setTimeout(() => { const a = audio(); if (a && a.state === 'running') close(); }, 700);
     $('spGo').focus();
   })();
+
+  // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
+  const BUILD = '20261204025400';
+  fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
+    if (!v || v.build === BUILD) return;
+    let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
+    if (tried === v.build) return;                       // ما نعملش لوب لو حاجة غلط
+    try { sessionStorage.setItem('albomb-upd', v.build); } catch (_) {}
+    try { await fetch(location.pathname, { cache: 'reload' }); } catch (_) {}
+    if ('caches' in window) { try { for (const k of await caches.keys()) await caches.delete(k); } catch (_) {} }
+    location.reload();
+  }).catch(() => {});
   fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }
