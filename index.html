@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="شباب البومب – كل المواسم والحلقات">
-<meta property="og:description" content="اتفرج على كل حلقات شباب البومب من قناة روتانا خليجية الرسمية.">
-<meta property="og:image" content="https://ai-digital-team.github.io/shabab-albomb/og.jpg">
+<meta property="og:description" content="شباب البومب على يوتيوب وسناب شات: كل المواسم والحلقات من قناة روتانا خليجية.">
+<meta property="og:image" content="https://ai-digital-team.github.io/shabab-albomb/og.jpg?v=splash1">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ai-digital-team.github.io/shabab-albomb/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-digital-team.github.io/shabab-albomb/og.jpg?v=splash1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1137,7 +1138,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204173409';
+  const BUILD = '20261204173949';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
