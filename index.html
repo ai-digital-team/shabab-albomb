@@ -215,6 +215,10 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .c1 .cf{display:flex;align-items:center;gap:14px;color:#aaa;font-size:12px}
 .c1 .cf button{border:0;background:transparent;color:#aaa;font-weight:600;padding:0}
 .c1 .cf a{color:#aaa;display:inline-flex;align-items:center;gap:4px}
+
+#mus[aria-pressed=false]{color:#717171}
+#mus.playing svg{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
@@ -235,6 +239,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   <button class="ib sopen" id="sopen" type="button" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="pill" id="install" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>نزّل التطبيق</button>
+    <button class="ib" id="mus" type="button" aria-pressed="true" aria-label="الموسيقى" title="الموسيقى"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="musX" d="M3 3l18 18" hidden/></svg></button>
     <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="الصوت" title="الصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path id="sndw" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
     <a class="pill white" href="https://www.youtube.com/@khalejiatv?sub_confirmation=1" target="_blank" rel="noopener">اشتراك</a>
   </div>
@@ -539,6 +544,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       events: {
         onReady: () => { st.live = true; $('ph').hidden = true; const t0 = st.startAt || 0; st.startAt = 0; cue(st.ids[st.e], t0); },
         onStateChange: (ev) => {
+          if (ev.data === 1 || ev.data === 3) musicDuck(true); else if (ev.data === 2 || ev.data === 0) musicDuck(false);
           if (ev.data !== 0) return; // الحلقة خلصت: جهّز اللي بعدها
           const fid = st.ids[st.e]; prog[fid] = Object.assign(prog[fid] || { t: 0, d: 0 }, { w: true }); saveProg(); list(); $('upnext').hidden = true;
           const n = count();
@@ -913,6 +919,44 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   const _mark = mark;
   mark = function () { _mark(); renderComments(); };
   fetch('comments.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.comments = j; renderComments(); } }).catch(() => {});
+
+  // ===== موسيقى خلفية خفيفة: بتلوب، وبتقف لوحدها لما حلقة تشتغل =====
+  const MUSIC_VOL = 0.16;
+  let musOn = true; try { musOn = localStorage.getItem('albomb-mus') !== '0'; } catch (_) {}
+  let musBuf = null, musSrc = null, musGain = null, ducked = false, musStarted = false;
+  const paintMus = () => { $('mus').setAttribute('aria-pressed', musOn); $('musX').hidden = musOn; $('mus').classList.toggle('playing', musOn && musStarted && !ducked); };
+  async function musicStart() {
+    const a = audio(); if (!a || musStarted) return;
+    musStarted = true;
+    try {
+      if (!musBuf) musBuf = await a.decodeAudioData(await (await fetch('music.mp3')).arrayBuffer());
+      musGain = a.createGain(); musGain.gain.value = 0; musGain.connect(a.destination);
+      musSrc = a.createBufferSource(); musSrc.buffer = musBuf; musSrc.loop = true;
+      musSrc.loopStart = 0.026; musSrc.loopEnd = Math.min(musBuf.duration, 0.026 + 20.8695); // لوب من غير قطع
+      musSrc.connect(musGain); musSrc.start(0, 0.026);
+      fadeMusic();
+    } catch (_) { musStarted = false; }
+    paintMus();
+  }
+  function fadeMusic() {
+    if (!musGain) return;
+    const a = audio(), t = a.currentTime, target = musOn && !ducked && !document.hidden ? MUSIC_VOL : 0;
+    musGain.gain.cancelScheduledValues(t); musGain.gain.setValueAtTime(musGain.gain.value, t);
+    musGain.gain.linearRampToValueAtTime(target, t + (target ? 1.8 : 0.5));
+    paintMus();
+  }
+  let duckT = 0;
+  function musicDuck(on) { clearTimeout(duckT); if (on) { ducked = true; fadeMusic(); } else duckT = setTimeout(() => { ducked = false; fadeMusic(); }, 1500); }
+  // المتصفحات مش بتسمح بالصوت غير بعد أول لمسة أو كليك من الزائر
+  const firstTouch = (e) => { if (e.target && e.target.closest && e.target.closest('#mus')) return; if (musOn) musicStart(); removeEventListener('pointerdown', firstTouch, true); removeEventListener('keydown', firstTouch, true); };
+  addEventListener('pointerdown', firstTouch, true); addEventListener('keydown', firstTouch, true);
+  $('mus').addEventListener('click', () => {
+    musOn = !musOn; try { localStorage.setItem('albomb-mus', musOn ? '1' : '0'); } catch (_) {}
+    if (musOn && !musStarted) musicStart(); else fadeMusic();
+    toast(musOn ? 'الموسيقى شغالة' : 'الموسيقى اتقفلت');
+  });
+  document.addEventListener('visibilitychange', fadeMusic);
+  paintMus();
   fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }
