@@ -43,10 +43,11 @@ svg{flex:none}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(8px,env(safe-area-inset-top))!important;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;height:56px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;white-space:nowrap}
 .logo{width:34px;height:24px;border-radius:7px;background:var(--red);display:grid;place-items:center}
-.search{flex:0 1 560px;display:flex}
-.search input{flex:1;height:40px;border:1px solid #303030;border-left:0;border-radius:0 40px 40px 0;background:#121212;color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
+.search{flex:0 1 600px;display:flex;align-items:center;position:relative}
+.sbox{flex:1;position:relative;display:flex}
+.search input{flex:1;min-width:0;height:40px;padding-left:44px!important;border:1px solid #303030;border-left:0;border-radius:0 40px 40px 0;background:#121212;color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
 .search input:focus{outline:none;border-color:#1c62b9}
-.search button{width:64px;height:40px;border:1px solid #303030;border-radius:40px 0 0 40px;background:#222;display:grid;place-items:center}
+.search .sgo{width:64px;height:40px;border:1px solid #303030;border-radius:40px 0 0 40px;background:#222;display:grid;place-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--s2);font-weight:600;white-space:nowrap}
 .pill:hover{background:var(--s3)}
 .pill.white{background:var(--ink);color:#0f0f0f}
@@ -57,7 +58,25 @@ svg{flex:none}
 .page{max-width:1754px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px;align-items:start}
 .page.theater{grid-template-columns:minmax(0,1fr)}
 .page.theater .side{max-width:none}
-@media(max-width:1000px){.page{grid-template-columns:minmax(0,1fr);padding:0 0 24px}.primary .info{padding:0 12px}.side{padding:0 12px}.player{border-radius:0!important}.search{display:none}}
+.mic{position:absolute;left:4px;top:4px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center}
+.mic:hover{background:#303030}
+.mic.on{background:var(--red);color:#fff;animation:mic 1s ease-in-out infinite}
+@keyframes mic{50%{box-shadow:0 0 0 8px rgba(255,0,51,.25)}}
+.top .sback,.top .sopen{display:none}
+.hero{isolation:isolate}
+.sres{position:absolute;top:46px;right:0;left:64px;max-height:min(60vh,520px);overflow-y:auto;background:#212121;border-radius:12px;padding:8px 0;box-shadow:0 12px 32px rgba(0,0,0,.6);z-index:20}
+.sr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:inherit;text-align:right;padding:6px 14px}
+.sr:hover,.sr[aria-selected=true]{background:#3a3a3a}
+.sr img{width:96px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:#333;flex:none}
+.sr b{display:block;font-size:14px;line-height:1.4}.sr small{color:#aaa;font-size:12px}
+.sr mark{background:transparent;color:#3ea6ff}
+.snone{padding:14px;color:#aaa;text-align:center}
+@media(max-width:1000px){.page{grid-template-columns:minmax(0,1fr);padding:0 0 24px}.primary .info{padding:0 12px}.side{padding:0 12px}.player{border-radius:0!important}
+  .search{display:none}.top .sopen{display:grid}
+  .search.open{display:flex;position:fixed;inset:0 0 auto 0;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;background:var(--bg);z-index:30;gap:6px}
+  .top .search.open .sback{display:grid}.search.open .sgo{display:none}
+  .search.open input{border-left:1px solid #303030;border-radius:40px}
+  .search.open .sres{position:fixed;top:calc(56px + env(safe-area-inset-top));right:0;left:0;bottom:0;max-height:none;border-radius:0}}
 
 /* المشغّل */
 .player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
@@ -183,6 +202,19 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .tnote{color:#717171;font-size:12px;margin:14px 0 0}
 @media(max-width:1000px){.top10{padding:8px 12px 24px}}
 @media(max-width:600px){.tc .rk{font-size:64px;width:56px;letter-spacing:-4px}.tc .tb{width:118px}.tc .ti b{font-size:13px}}
+
+/* أشهر التعليقات */
+.cm{margin-top:20px}
+.cmh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cmh h3{margin:0;font-size:20px}.cmh a{color:#3ea6ff;font-weight:600;font-size:14px}
+.c1{display:flex;gap:12px;padding:10px 0}
+.c1 img{width:40px;height:40px;border-radius:50%;flex:none;background:#333;object-fit:cover}
+.c1 .ch2{font-size:13px}.c1 .ch2 a{font-weight:600;color:var(--ink)}.c1 .ch2 span{color:#aaa;margin-right:6px}
+.c1 p{margin:4px 0 6px;font-size:14px;line-height:1.6;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.c1 p.full{display:block}
+.c1 .cf{display:flex;align-items:center;gap:14px;color:#aaa;font-size:12px}
+.c1 .cf button{border:0;background:transparent;color:#aaa;font-weight:600;padding:0}
+.c1 .cf a{color:#aaa;display:inline-flex;align-items:center;gap:4px}
 </style>
 </head>
 <body>
@@ -191,10 +223,16 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     <span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
     شباب البومب
   </a>
-  <form class="search" id="search" role="search">
-    <input id="q" type="search" inputmode="numeric" placeholder="اكتب رقم الحلقة" aria-label="رقم الحلقة">
-    <button type="submit" aria-label="اذهب للحلقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1f1f1" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  <form class="search" id="search" role="search" autocomplete="off">
+    <button type="button" class="ib sback" id="sback" aria-label="قفل البحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="sbox">
+      <input id="q" type="search" placeholder="ابحث باسم الحلقة أو رقمها" aria-label="ابحث عن حلقة" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">
+      <button type="button" class="mic" id="mic" hidden aria-label="ابحث بالصوت" title="ابحث بالصوت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <button type="submit" class="sgo" aria-label="ابحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1f1f1" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <div class="sres" id="sres" role="listbox" aria-label="نتايج البحث" hidden></div>
   </form>
+  <button class="ib sopen" id="sopen" type="button" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="pill" id="install" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>نزّل التطبيق</button>
     <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="الصوت" title="الصوت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path id="sndw" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
@@ -247,6 +285,10 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
         </div>
       </div>
       <div class="desc"><b id="dMeta"></b><span id="dUpd" style="color:var(--mut)"></span><br>المسلسل الكوميدي السعودي شباب البومب: عامر وشلّته في مواقف بتناقش قضايا الشباب بشكل كوميدي. كل الحلقات من قناة روتانا خليجية الرسمية.</div>
+      <section class="cm" id="cm" hidden aria-labelledby="cmH">
+        <div class="cmh"><h3 id="cmH">أشهر التعليقات</h3><a id="cmAll" href="#" target="_blank" rel="noopener">كل التعليقات على يوتيوب ↗</a></div>
+        <div id="cmList"></div>
+      </section>
     </div>
   </section>
 
@@ -477,7 +519,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
     try { const tt = st.live && yt ? Math.floor(yt.getCurrentTime()) : 0; if (tt > 5) url += `-t${tt}`; } catch (_) {}
     try { await navigator.clipboard.writeText(url); toast(url.includes('-t') ? 'اتنسخ لينك الحلقة من الثانية دي' : 'اتنسخ لينك الحلقة'); } catch (_) { toast(url); }
   };
-  $('search').addEventListener('submit', (ev) => { ev.preventDefault(); const v = parseInt($('q').value.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10); if (v >= 1 && v <= count()) { go(v - 1); $('q').value = ''; } else toast(`الموسم ده فيه ${count()} حلقة`); });
+
   document.addEventListener('keydown', (ev) => { if (ev.target.tagName === 'INPUT') return; if (ev.shiftKey && ev.key.toLowerCase() === 'n') go(st.e + 1); if (ev.shiftKey && ev.key.toLowerCase() === 'p') go(st.e - 1); });
 
   // البداية: من اللينك (#s6-e3) أو من آخر حلقة اتفرجت عليها
@@ -764,6 +806,113 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   $('tchips').addEventListener('click', (ev) => { const b = ev.target.closest('[data-t]'); if (b) { tSeason = +b.dataset.t; renderTop(); } });
   $('tlist').addEventListener('click', (ev) => { const b = ev.target.closest('.tc'); if (!b) return; const si = +b.dataset.s; setSeason(si, +b.dataset.e); const k = ALL.findIndex((a) => a.n === SEASONS[si].n); if (k >= 0) move(k, true); paintPh(); toPlayer(); });
   renderTop();
+
+  // ===== البحث باسم الحلقة أو رقمها (كتابة أو صوت) =====
+  const norm = (t) => String(t).toLowerCase()
+    .replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const STOP = new Set(['الحلقه', 'حلقه', 'الموسم', 'موسم', 'شباب', 'البومب', 'رقم', 'في', 'من']);
+  const IDX = [];
+  SEASONS.forEach((S, si) => S.eps.forEach(([id, name], e) => IDX.push({ si, e, id, name: norm(name), raw: name })));
+  const bare = (w) => w.length > 3 && w.startsWith('ال') ? w.slice(2) : w;
+  function searchEps(q) {
+    const n = norm(q); if (!n) return [];
+    const words = n.split(' ');
+    const nums = words.filter((w) => /^\d+$/.test(w)).map(Number);
+    const sNum = (n.match(/موسم (\d+)/) || [])[1];
+    const terms = words.filter((w) => !/^\d+$/.test(w) && !STOP.has(w)).map(bare);
+    const out = [];
+    for (const x of IDX) {
+      const S = SEASONS[x.si]; let sc = 0;
+      if (sNum && +sNum !== S.n) continue;
+      if (terms.length) {
+        const nb = x.name.split(' ').map(bare).join(' ');
+        if (!terms.every((t) => nb.includes(t))) continue;
+        sc += nb === terms.join(' ') ? 100 : nb.startsWith(terms[0]) ? 60 : 30;
+      }
+      if (nums.length) {
+        const epN = nums.find((v) => v !== +sNum);
+        if (epN !== undefined) { const inName = x.name.split(' ').includes(String(epN)); if (epN !== x.e + 1 && !inName) continue; sc += epN === x.e + 1 ? (inName && terms.length ? 70 : 50) : (terms.length ? 70 : 10); }
+        else if (!terms.length && !sNum) continue;
+      }
+      if (!terms.length && !nums.length && !sNum) continue;
+      if (x.si === st.s) sc += 5;
+      out.push({ ...x, sc: sc + viewsOf(x.id) / 1e9 });
+    }
+    return out.sort((a, b) => b.sc - a.sc).slice(0, 12);
+  }
+  let sHits = [], sSel = -1;
+  const sres = $('sres'), q = $('q');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function showRes() {
+    const v = q.value.trim();
+    if (!v) { sres.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    sHits = searchEps(v); sSel = sHits.length ? 0 : -1;
+    sres.innerHTML = sHits.length ? sHits.map((h, k) => {
+      const S = SEASONS[h.si], vv = viewsOf(h.id);
+      return `<button class="sr" type="button" role="option" data-k="${k}" aria-selected="${k === sSel}"><img alt="" loading="lazy" src="${thumb(h.id)}"><span><b>الحلقة ${h.e + 1} – ${esc(h.raw)}</b><small>الموسم ${S.n} · ${S.year}${vv ? ' · ' + fmt(vv) + ' مشاهدة' : ''}</small></span></button>`;
+    }).join('') : `<div class="snone">مفيش حلقة بالاسم ده… جرّب كلمة تانية من اسمها</div>`;
+    sres.hidden = false; q.setAttribute('aria-expanded', 'true');
+  }
+  function pickHit(h) {
+    if (!h) return;
+    setSeason(h.si, h.e); const k = ALL.findIndex((a) => a.n === SEASONS[h.si].n); if (k >= 0) move(k, true);
+    paintPh(); closeSearch(); q.value = ''; toPlayer();
+  }
+  function closeSearch() { sres.hidden = true; q.setAttribute('aria-expanded', 'false'); $('search').classList.remove('open'); }
+  q.addEventListener('input', showRes);
+  q.addEventListener('focus', () => { if (q.value.trim()) showRes(); });
+  q.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (!sHits.length) return; sSel = (sSel + (ev.key === 'ArrowDown' ? 1 : -1) + sHits.length) % sHits.length; sres.querySelectorAll('.sr').forEach((b, k) => b.setAttribute('aria-selected', k === sSel)); sres.querySelector(`[data-k="${sSel}"]`).scrollIntoView({ block: 'nearest' }); }
+    if (ev.key === 'Escape') closeSearch();
+  });
+  $('search').addEventListener('submit', (ev) => { ev.preventDefault(); if (!q.value.trim()) return; if (sres.hidden) showRes(); if (sHits.length) pickHit(sHits[Math.max(0, sSel)]); else toast('مفيش حلقة بالاسم ده'); });
+  sres.addEventListener('click', (ev) => { const b = ev.target.closest('.sr'); if (b) pickHit(sHits[+b.dataset.k]); });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('#search') && !ev.target.closest('#sopen')) { sres.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
+  $('sopen').onclick = () => { $('search').classList.add('open'); q.focus(); };
+  $('sback').onclick = closeSearch;
+
+  // بحث بالصوت (Chrome وSafari)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    $('mic').hidden = false;
+    let rec = null;
+    $('mic').onclick = () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = 'ar-SA'; rec.interimResults = true; rec.maxAlternatives = 1;
+      $('mic').classList.add('on'); q.placeholder = 'اتكلم… قول اسم الحلقة';
+      rec.onresult = (e) => { q.value = [...e.results].map((r) => r[0].transcript).join(' '); showRes(); };
+      rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('اسمح للصفحة تستخدم المايك من إعدادات المتصفح'); else if (e.error === 'no-speech') toast('ما سمعتش حاجة، جرّب تاني'); };
+      rec.onend = () => { $('mic').classList.remove('on'); q.placeholder = 'ابحث باسم الحلقة أو رقمها'; rec = null; if (q.value.trim()) { showRes(); if (sHits.length === 1) pickHit(sHits[0]); } };
+      try { rec.start(); } catch (_) { $('mic').classList.remove('on'); rec = null; }
+    };
+  }
+
+  // ===== أشهر التعليقات (من comments.json اللي بيتحدّث كل يوم) =====
+  const rtf = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
+  const ago = (iso) => { const d = (Date.now() - new Date(iso)) / 1000; const U = [[31536000, 'year'], [2592000, 'month'], [604800, 'week'], [86400, 'day'], [3600, 'hour'], [60, 'minute']]; for (const [sec, u] of U) if (d >= sec) return rtf.format(-Math.floor(d / sec), u); return rtf.format(0, 'second'); };
+  function renderComments() {
+    const id = st.ids[st.e], list = st.comments && st.comments.videos && st.comments.videos[id];
+    $('cm').hidden = !(list && list.length);
+    if (!list || !list.length) return;
+    $('cmAll').href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+    const L = $('cmList'); L.textContent = '';
+    list.forEach((c) => {
+      const d = document.createElement('div'); d.className = 'c1';
+      d.innerHTML = '<img alt="" loading="lazy" referrerpolicy="no-referrer"><div style="flex:1;min-width:0"><div class="ch2"><a target="_blank" rel="noopener"></a><span></span></div><p></p><div class="cf"><a target="_blank" rel="noopener" title="شوف التعليق على يوتيوب"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg><span></span></a><button type="button" hidden>اقرا أكتر</button></div></div>';
+      const im = d.querySelector('img'); if (/^https:\/\/yt\d?\.(ggpht|googleusercontent)\.com\//.test(c.img || '')) im.src = c.img; else im.style.visibility = 'hidden';
+      const au = d.querySelector('.ch2 a'); au.textContent = c.author || ''; if (/^https:\/\/www\.youtube\.com\//.test(c.channel || '')) au.href = c.channel;
+      d.querySelector('.ch2 span').textContent = c.at ? ago(c.at) : '';
+      const p = d.querySelector('p'); p.textContent = c.text || '';
+      const lk = d.querySelector('.cf a'); lk.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&lc=${encodeURIComponent(c.id || '')}`; lk.querySelector('span').textContent = c.likes ? fmt(c.likes) : '';
+      const more = d.querySelector('.cf button');
+      L.appendChild(d);
+      if (p.scrollHeight > p.clientHeight + 2) { more.hidden = false; more.onclick = () => { const f = p.classList.toggle('full'); more.textContent = f ? 'عرض أقل' : 'اقرا أكتر'; }; }
+    });
+  }
+  const _mark = mark;
+  mark = function () { _mark(); renderComments(); };
+  fetch('comments.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.comments = j; renderComments(); } }).catch(() => {});
   fetch('stats.json?' + Date.now()).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.videos) { st.stats = j; list(); renderTop(); } }).catch(() => {});
 
 }

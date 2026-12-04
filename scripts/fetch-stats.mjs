@@ -1,4 +1,5 @@
 // بيسحب مشاهدات ولايكات وكومنتات كل حلقة من YouTube Data API ويحفظها في stats.json
+// وكمان أشهر التعليقات لكل حلقة في comments.json (مع فلتر الكلمات في comments-config.json)
 // بيشتغل أوتوماتيك كل يوم من GitHub Actions، والمفتاح محفوظ في GitHub Secrets باسم YT_API_KEY
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -22,3 +23,23 @@ for (let i = 0; i < ids.length; i += 50) {
 }
 writeFileSync('stats.json', JSON.stringify({ updated: new Date().toISOString(), videos }, null, 0));
 console.log('تم تحديث stats.json');
+
+// ===== أشهر التعليقات =====
+let cfg = { perVideo: 5, blockWords: [], hideIds: [] };
+try { cfg = { ...cfg, ...JSON.parse(readFileSync('comments-config.json', 'utf8')) }; } catch {}
+const norm = (t) => String(t).toLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const blocked = (cfg.blockWords || []).map(norm).filter(Boolean);
+const hide = new Set(cfg.hideIds || []);
+const comments = {};
+for (const id of ids) {
+  const url = `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${id}&order=relevance&maxResults=20&textFormat=plainText&key=${KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) { console.log(`التعليقات مقفولة أو مش متاحة للحلقة ${id}`); continue; }
+  const j = await res.json();
+  comments[id] = (j.items || []).map((it) => {
+    const c = it.snippet.topLevelComment.snippet;
+    return { id: it.snippet.topLevelComment.id, author: c.authorDisplayName, img: c.authorProfileImageUrl, channel: c.authorChannelUrl, text: c.textDisplay, likes: c.likeCount, at: c.publishedAt };
+  }).filter((c) => !hide.has(c.id) && !blocked.some((w) => norm(c.text).includes(w)) && c.text.length < 1500).slice(0, cfg.perVideo || 5);
+}
+writeFileSync('comments.json', JSON.stringify({ updated: new Date().toISOString(), videos: comments }));
+console.log('تم تحديث comments.json');
