@@ -457,9 +457,13 @@ html{scroll-behavior:smooth}
       <p>مقاطع ومشاهد جديدة من شباب البومب بتنزل على سناب شات. اتفرج عليها هنا، أو افتحها في التطبيق وتابع القناة عشان يوصلك كل جديد.</p>
       <div class="snapchips" id="snapchips" role="group" aria-label="قنوات سناب شات"></div>
       <a class="snapgo" id="snapGo" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="snapGoT">تابع على سناب شات</span></a>
-      <div class="snapnote">دوس على أي ستوري أو سبوت لايت وهيفتح نفس المقطع في سناب شات.</div>
+      <div class="snapnote">فوق: دوس على أي ستوري أو سبوت لايت وهيفتح نفس المقطع. وهنا: دوس على الويدجت وهيفتح القناة كاملة في سناب شات.</div>
     </div>
 
+    <div class="snapwrap">
+      <iframe class="snapframe" id="snapFrame" title="شباب البومب على سناب شات" loading="lazy" src="https://www.snapchat.com/add/shababalbomba/embed" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="snapover" id="snapOver" href="https://www.snapchat.com/add/shababalbomba" target="_blank" rel="noopener" aria-label="افتح القناة على سناب شات"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>افتح على سناب شات</span></a>
+    </div>
   </div>
 </section>
 <footer>كل المحتوى معروض من حسابات روتانا خليجية وشباب البومب الرسمية على يوتيوب وسناب شات</footer>
@@ -1133,7 +1137,7 @@ html{scroll-behavior:smooth}
   })();
 
   // ===== تحديث تلقائي: لو في نسخة أحدث على الموقع، الصفحة بتحدّث نفسها مرة واحدة =====
-  const BUILD = '20261204172850';
+  const BUILD = '20261204173409';
   fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then(async (v) => {
     if (!v || v.build === BUILD) return;
     let tried = ''; try { tried = sessionStorage.getItem('albomb-upd') || ''; } catch (_) {}
@@ -1153,7 +1157,8 @@ html{scroll-behavior:smooth}
   function renderSnap() {
     const c = SNAPCH[snapI];
     $('snapchips').innerHTML = SNAPCH.length > 1 ? SNAPCH.map((x, i) => `<button class="pill${i === snapI ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${i === snapI}">${esc(x.name)}</button>`).join('') : '';
-    $('snapGo').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
+    $('snapGo').href = $('snapOver').href = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}`;
+    $('snapFrame').src = `https://www.snapchat.com/add/${encodeURIComponent(c.user)}/embed`;
     $('snapGoT').textContent = SNAPCH.length > 1 ? `تابع ${c.name} على سناب شات` : 'تابع على سناب شات';
   }
   $('snapchips').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { snapI = +b.dataset.i; renderSnap(); } });
