@@ -959,11 +959,20 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   }
   let duckT = 0;
   function musicDuck(on) { clearTimeout(duckT); if (on) { ducked = true; fadeMusic(); } else duckT = setTimeout(() => { ducked = false; fadeMusic(); }, 1500); }
-  // المتصفحات مش بتسمح بالصوت غير بعد أول لمسة أو كليك من الزائر
-  const firstTouch = (e) => { if (e.target && e.target.closest && e.target.closest('#mus')) return; if (musOn) musicStart(); removeEventListener('pointerdown', firstTouch, true); removeEventListener('keydown', firstTouch, true); };
-  addEventListener('pointerdown', firstTouch, true); addEventListener('keydown', firstTouch, true);
+  // بنحاول نشغّل الموسيقى أول ما الصفحة تفتح. لو المتصفح منع الصوت قبل أي تفاعل
+  // (ده اللي بيحصل في أغلب الموبايلات)، بتشتغل مع أول لمسة أو كليك في أي حتة في الصفحة
+  if (musOn) musicStart();
+  const GEST = ['click', 'touchend', 'keydown'];
+  const firstTouch = (e) => {
+    if (e.target && e.target.closest && e.target.closest('#mus')) return;
+    const a = audio(); if (!a) return;
+    if (musOn && !musStarted) musicStart();
+    a.resume().then(() => { fadeMusic(); if (a.state === 'running') GEST.forEach((g) => removeEventListener(g, firstTouch, true)); });
+  };
+  GEST.forEach((g) => addEventListener(g, firstTouch, true));
   $('mus').addEventListener('click', () => {
     musOn = !musOn; try { localStorage.setItem('albomb-mus', musOn ? '1' : '0'); } catch (_) {}
+    const ax = audio(); if (ax) ax.resume();
     if (musOn && !musStarted) musicStart(); else fadeMusic();
     toast(musOn ? 'الموسيقى شغالة' : 'الموسيقى اتقفلت');
   });
