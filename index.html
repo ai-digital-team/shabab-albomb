@@ -89,7 +89,7 @@ svg{flex:none}
 h1{margin:12px 0 8px;font-size:20px;line-height:28px;font-weight:700}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .ch{display:flex;align-items:center;gap:12px}
-.av{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#0f0f0f;display:grid;place-items:center;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
 .ch b{display:block;font-size:16px}.ch small{color:var(--mut);font-size:12px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .vstats{color:var(--mut);font-size:14px;margin:-4px 0 10px}
@@ -152,7 +152,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
 .ph>div{position:relative}
 .card .num{position:absolute;left:-6%;bottom:-8%;font-family:'Lalezar',sans-serif;font-size:calc(var(--cw)*.95);line-height:1;color:rgba(255,255,255,.16)}
 .card .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
-.card .badge{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;color:#0f0f0f;display:grid;place-items:center;font-weight:700;font-size:14px}
+.card .badge{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .card .rate{position:absolute;top:10px;left:14px;font-size:calc(var(--cw)*.13);font-weight:500;letter-spacing:-.5px}
 .card .rate small{font-size:.45em;vertical-align:top;margin-right:2px}
 .card .meta{position:absolute;right:14px;left:14px;bottom:14px}
@@ -310,7 +310,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       <div class="vstats" id="vstats" hidden></div>
       <div class="bar">
         <div class="ch">
-          <div class="av" aria-hidden="true">ر</div>
+          <img class="av" src="icons/khalejia.png" alt="روتانا خليجية">
           <div><b>روتانا خليجية</b><small>القناة الرسمية</small></div>
           <a class="pill white" href="https://www.youtube.com/@khalejiatv?sub_confirmation=1" target="_blank" rel="noopener">اشتراك</a>
         </div>
@@ -685,7 +685,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
       <span class="art" style="background-color:${x.hue}${x.poster ? `;background-image:url('${x.poster}')` : ''}"></span>
       ${x.poster ? '' : `<span class="num">${x.n}</span>`}
       <span class="shade"></span>
-      <span class="badge">ر</span>
+      <img class="badge" src="icons/khalejia.png" alt="">
       <span class="rate">${x.n}<small>موسم</small></span>
       ${x.play < 0 ? '<span class="soon">قريباً</span>' : ''}
       <span class="meta">${x.poster ? '' : `<b>شباب البومب ${x.n}</b>`}<span>رمضان ${x.y}</span><span>${x.e} حلقة</span></span>
