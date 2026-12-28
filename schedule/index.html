@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>جدول نشر 2027: نسخة عرض</title>
+<meta name="robots" content="noindex,nofollow"><meta property="og:title" content="جدول نشر 2027"><meta property="og:description" content="كل القنوات، بالشهر واليوم والساعة">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171412);--ink:light-dark(#1b1614,#f6f0ea);--mut:light-dark(#655b55,#b5a9a0);--line:light-dark(#ded7d1,#3a332f);--soft:light-dark(#f5f1ed,#221d1a);--sun:#ffcb1f;--red:light-dark(#d4210f,#ff6a55);--ok:light-dark(#0b7a53,#4cc596)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Alexandria,Tahoma,sans-serif;font-weight:800;line-height:1.15;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+.x{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.x>*{flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--sun);color:#1b1614;padding-block:20px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.hero h1{font-size:clamp(28px,5vw,44px)}
+.seg{display:inline-flex;border:2px solid #1b1614;border-radius:8px;overflow:hidden}
+.seg button{padding:0 14px;font-weight:500}.seg [aria-pressed=true]{background:#1b1614;color:#fff}
+.next{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;background:#1b1614;color:#fff;margin-top:16px;padding:14px 16px;border-radius:10px}
+.next .num{font-size:clamp(22px,5vw,34px);color:var(--sun);white-space:nowrap}
+.next p{margin:0}.next small{font-size:14px;color:#d8cec6}
+.next button{background:var(--sun);color:#1b1614;font-weight:700;border-radius:8px;padding:0 16px}
+#months{padding-block:14px 0}
+#months button{padding:6px 16px;font-family:Alexandria;font-weight:600;border-radius:10px 10px 0 0}
+#months [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:520px){.next{grid-template-columns:1fr auto}.next .num{grid-column:1/-1}}
+</style>
+<header class="hero"><div class="in">
+<div class="head"><h1>جدول نشر 2027</h1>
+<div class="seg" role="group" aria-label="التوقيت"><button id="tzC">القاهرة</button><button id="tzR">السعودية</button></div></div>
+<div class="next" id="next"></div>
+<nav class="x" id="months" aria-label="الشهور"></nav></div></header>
+
+<style>
+.sum{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;padding-block:22px 14px}
+.sum h2{font-size:32px}.sum p{margin:0;color:var(--mut)}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.sum .bar{grid-column:1/-1}
+.tabs{display:flex;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.tabs button{flex:1;max-width:180px;font-weight:700;padding:0 12px}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-radius:8px 8px 0 0}
+#status{margin:0 0 12px;padding:10px 14px;background:var(--soft);border-radius:8px;font-size:15px}
+#ev{margin:0 0 14px;font-size:15px;color:var(--mut)}
+</style>
+<main class="in">
+<section class="sum" id="sum"></section>
+<p id="ev"></p>
+<div class="tabs" role="group" aria-label="طريقة العرض"><button data-v="day">اليوم</button><button data-v="month">الشهر</button><button data-v="ch">القنوات</button></div>
+<p id="status" role="status" hidden></p>
+<style>
+#strip button{width:52px;padding:6px 0;border-radius:8px;background:var(--soft);line-height:1.2;font-size:13px}
+#strip b{display:block;font:800 19px Alexandria,Tahoma}
+#strip [aria-pressed=true]{background:var(--red);color:light-dark(#fff,#171412)}
+#strip .full b::after{content:"✓";font-size:13px;margin-inline-start:2px}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:16px}
+.tool h2{font-size:24px;margin-inline-end:auto}
+.btn,.tool select{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:0 12px;font-weight:500}
+.grp{border-top:3px solid var(--ink);padding-block:12px 18px}
+.grp header{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.grp h3{font-size:20px}.grp header>span:last-child{color:var(--mut);margin-inline-start:auto;font-size:15px;white-space:nowrap}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 13px Alexandria,Tahoma;color:#fff}
+.row{display:grid;grid-template-columns:44px 104px 82px 1fr 44px;gap:0 12px;align-items:center;padding-block:8px;border-top:1px solid var(--line)}
+.grp header+.row{border-top:0}
+.ck{width:32px;height:32px;min-height:32px;border:2px solid var(--ink);border-radius:8px;font-weight:700;color:#fff;margin:6px}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.tm{font:800 17px/1.2 Alexandria,Tahoma;white-space:nowrap}.tm small{display:block;font:400 13px "IBM Plex Sans Arabic",Tahoma;color:var(--mut)}
+.ty{font-size:14px;font-weight:700;text-align:center;border-radius:6px;padding:3px 6px;background:var(--soft)}
+.ty.nw{background:var(--red);color:light-dark(#fff,#171412)}.ty.film,.ty.mar{background:var(--sun);color:#1b1614}.ty.sh{background:none;border:1.5px solid var(--line)}
+.ti b{font-weight:500;display:block;overflow-wrap:anywhere}.ti small{font-size:14px;color:var(--mut);display:block}
+.ti .late{color:var(--red);font-weight:700}.ti .ok{color:var(--ok);font-weight:700}
+.off b{text-decoration:line-through;color:var(--mut)}
+.ed{border-radius:8px;display:grid;place-items:center;width:44px}
+.ed svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.av.s{width:36px;height:36px;font-size:11px}
+@media(max-width:640px){.row{grid-template-columns:44px 1fr auto 44px;gap:2px 8px}.ti{grid-column:2/5;grid-row:2}.ed{grid-column:4;grid-row:1}}
+</style>
+<section id="vday"><div class="x" id="strip"></div>
+<div class="tool"><h2 id="dt"></h2><select id="by" aria-label="ترتيب اليوم"><option value="ch">حسب القناة</option><option value="hr">حسب الساعة</option></select>
+<select id="ft" aria-label="نوع المحتوى"><option value="">كل الأنواع</option><option value="big">المجمعة والأفلام</option><option value="long">الطويل بس</option><option value="sh">الشورتس بس</option></select>
+<button class="btn" id="add">إضافة فيديو</button><button class="btn" id="copy">نسخ اليوم</button><button class="btn" id="past">تعليم اللي فات</button></div>
+<div id="list"></div></section>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal>span{font-weight:700;text-align:center;font-size:14px;color:var(--mut)}
+.cal button{min-height:92px;background:var(--soft);border-radius:8px;padding:8px;text-align:start;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3}
+.cal b{font:800 19px Alexandria,Tahoma}.cal .bar{height:6px;background:var(--line);width:100%;margin-top:auto}
+.cal em{font-style:normal;overflow-wrap:anywhere}.cal .today{outline:3px solid var(--red)}
+@media(max-width:640px){.cal em{display:none}.cal button{min-height:68px;padding:6px}}
+.chs button{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;width:100%;text-align:start;padding:14px 0;border-top:1px solid var(--line)}
+.chs .bar{grid-column:2/4;height:8px}.chs b{font:800 18px Alexandria,Tahoma}.chs small{font-size:14px;color:var(--mut);display:block}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:90dvh;padding:20px;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:22px;margin-bottom:12px}
+dialog label{display:block;font-weight:500;margin-bottom:12px}
+dialog input:not([type=checkbox]),dialog select,dialog textarea{display:block;width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;margin-top:4px;font-size:16px}
+dialog input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-inline-end:8px;accent-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.act{display:flex;gap:8px;flex-wrap:wrap}
+.pri{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)!important;flex:1}
+#toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;z-index:9}
+#toast button{font-weight:700;text-decoration:underline;padding-inline:12px}
+footer{padding-block:24px 90px;color:var(--mut);font-size:14px}
+</style>
+<section id="vmonth" hidden><div class="cal" id="cal"></div><div id="big"></div></section>
+<section id="vch" hidden><div class="chs" id="chs"></div><div id="chm" hidden></div></section>
+<style>
+.idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.idea h2{grid-column:1/-1;font-size:26px;margin-block:12px 4px}.idea>p{grid-column:1/-1;margin:0 0 12px;color:var(--mut)}
+.idea article{border-top:3px solid var(--ink);padding-block:12px 20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.idea h3{font-size:18px}.idea article p{margin:0}.idea .ev{color:var(--ok);font-weight:700}.idea .btn{margin-top:auto}
+@media(max-width:640px){.idea{grid-template-columns:1fr}.tabs button{padding:0 4px}}
+</style><footer>العناوين اقتراحات، ولازم تطابق المشهد الفعلي. مواعيد رمضان والعيدين متوقعة. تقدر تغيّر أي ميعاد أو عنوان من زرار القلم.</footer>
+</main>
+<dialog id="dlg"><form id="frm"><h2 id="dh"></h2>
+<div class="two" id="newf"><label>القناة<select id="f-ch"></select></label><label>النوع<select id="f-ty"></select></label><label>اليوم<input type="date" id="f-d" min="2027-01-01" max="2027-12-31"></label></div>
+<label>العنوان<textarea id="f-ti" rows="2"></textarea></label>
+<div class="two"><label><span id="lt"></span><input type="time" id="f-t" required></label><label>الحالة<select id="f-s"><option value="">لسه</option><option value="q">متجدول على يوتيوب</option><option value="d">اتنشر</option><option value="x">ملغي</option></select></label></div>
+<label id="fall"><input type="checkbox" id="f-all">طبّق الميعاد ده على كل الأيام الجاية</label>
+<div class="two" id="atf"><label>تاريخ النشر الفعلي<input type="date" id="f-ad"></label><label>ساعة النشر الفعلية<input type="time" id="f-at"></label></div>
+<label>لينك الفيديو<input id="f-u" type="url" dir="ltr" placeholder="https://"></label>
+<label>ملاحظات<textarea id="f-n" rows="2"></textarea></label>
+<div class="act"><button class="btn pri" type="submit">حفظ</button><button class="btn" type="button" id="rst">رجّع الأصل</button><button class="btn" type="button" id="cls">إلغاء</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>تراجع</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),p2=n=>String(n).padStart(2,'0');
+const MN='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '),WD='الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت'.split(' ');
+// القنوات: الاسم، الاختصار، اللون، الرابط
+const CH={kh:['روتانا خليجية','خليجية','#8a1538','khalejiatv'],sb:['شباب البومب','البومب','#d4210f','shababalbomb'],b2:['ALBOMB2','B2','#1d4fa3','ALBOMB_2'],a1:['A1','A1','#5b4a42','rotanaplus'],m1:['MAX-1','M1','#6b2fa0','MAX-1-ql7bv'],m3:['MAX_3','M3','#0b6e73','MAX_3-qm4my'],be:['أفضل مقاطع','أفضل','#9a4a00','BestAlbombClips'],am:['عامر','عامر','#0b7a53','amer_tube'],ya:['ياسر','ياسر','#2563a8','yasser_tube'],kf:['كفتة','كفتة','#b8430a','kofta_tube'],sk:['شكش','شكش','#7a6200','shokosh_tube'],m2:['MAX_2','M2','#474747','MAX_2-sv8wc']};
+const TY={ep:'حلقة',film:'فيلم',mar:'مجمعة',comp:'تجميعة',top:'توب 10',nw:'تجربة',court:'محكمة',clip:'مقطع',sh:'شورت'};
+// كل المواعيد بالدقايق بتوقيت السعودية
+const EP={sb:720,a1:780,m1:900,b2:960,m3:1080,am:1140,be:1200};
+const SEASON={sb:[14,12,13,8,10,11,7,5,6,9,14,12],b2:[13,14,12,7,6,8,5,9,10,11,13,14],m1:[12,11,14,5,13,7,9,10,8,6,12,11],m3:[11,13,9,6,7,10,12,8,14,5,11,13],a1:[10,7,6,9,14,12,8,11,5,13,10,7],be:[9,10,11,12,5,6,14,13,7,8,9,10],am:[8,5,10,11,9,13,6,7,12,14,8,5]};
+const WK=[[[1020,'m2','comp'],[1260,'kh','top'],[1320,'ya','clip'],[1380,'sk','clip']],[[1020,'sk','comp'],[840,'kh','mar'],[1260,'b2','mar'],[1320,'kf','clip'],[1380,'m2','clip']],[[1020,'kf','comp'],[1260,'kh','court'],[1320,'ya','clip'],[1380,'sk','clip']],[[1020,'ya','comp'],[840,'kh','mar'],[1260,'m1','mar'],[1320,'kf','clip'],[1380,'m2','clip']],[[1020,'sb','nw'],[1260,'kh','film'],[1320,'ya','clip'],[1380,'sk','clip']],[[1020,'sb','film'],[840,'kh','mar'],[1260,'a1','mar'],[1320,'am','clip'],[1380,'sb','clip']],[[1020,'be','film'],[840,'kh','mar'],[1260,'m3','mar'],[1320,'kf','clip'],[1380,'m2','clip']]];
+const SH=[[630,'kh',1],[690,'kf',1],[750,'sk',1],[810,'m2',1],[870,'sb',1],[930,'a1',1],[990,'ya',1],[1050,'m1',1],[1110,'b2',1],[1170,'sb',2],[1230,'m3',1],[1290,'am',1],[1350,'be',1],[1410,'kh',2],[1470,'a1',2]];
+const L=s=>s.split('|');
+const T={
+'kh-film':L('بيت أبو عامر|عامر في ورطة|سر الاستراحة|ياسر ضد الكل|الجمعة الكبيرة|خطة ما ضبطت|العزيمة الطويلة|السيارة الضايعة|خويي ورطني|حلم الفلوس|المفتاح الضايع|ليلة المباراة|الجار الجديد|الوظيفة الجديدة|رحلة بدون خريطة|الخطبة'),
+'sb-film':L('يوم الحمولة|الخوي وقت الضيق|آخر طلعة بر|الضيف الثقيل|أبو عامر زعلان|المقلب الكبير|أسبوع بدون أهل|كلنا في السيارة|الدوام الأول|البزران يحكمون|عريس بالغلط|المطعم الجديد|ميزانية الشهر|اليوم المقلوب'),
+'be-film':L('ليلة ما نامها أحد|الصفقة الخسرانة|البيت اللي في آخر الشارع|عامر اختار غلط|الرسالة المجهولة|مين أخذ الجوال؟|ضيف آخر الليل|الطريق الطويل|الشنطة السودا|وعد ما تنفذ|الخيمة الأخيرة|الكذبة الكبيرة'),
+'kh-top':L('أقوى 10 هوشات بين عامر وأبوه|أكبر 10 ورطات لكفتة|أقوى 10 مقالب في الاستراحة|أحرج 10 مواقف قدام الضيوف|أغرب 10 أعذار لعامر|أسوأ 10 قرارات لشكش|أقوى 10 ردود من مي|أصعب 10 مواقف في البر|أضحك 10 مواقف مع البزران|أغلى 10 أغلاط لياسر|أقوى 10 نهايات غير متوقعة|أضحك 10 مواقف في الدوام'),
+'kh-court':L('قضية الفلوس الضايعة|قضية السيارة|قضية العزيمة|قضية الجوال|قضية المقلب|قضية الموعد|قضية السلفة|قضية السر المكشوف|قضية الاستراحة|قضية الهدية|قضية الدوام|قضية الأكل الناقص'),
+'m2-comp':L('أغرب الحكايات في البر|ليالي السرقة|خطف ولا مقلب؟|أصوات نص الليل|مين اللي عند الباب؟|حكايات الطريق|اختفى قدامهم|أسرار ما انقالت|الليلة اللي خافوا فيها|مواقف ما لها تفسير'),
+'sk-comp':L('أسوأ قرارات شكش|شكش مدير الاستراحة|شكش يحلل المباراة|شكش فهمها غلط|شكش وخططه|شكش والدوام|شكش لما يصدّق كل شي|شكش والسيارات|شكش في البر|شكش ينصح العيال'),
+'kf-comp':L('كل وظيفة خربها كفتة|كفتة والأكل قصة ثانية|كفتة تدخّل.. وخربت|مقالب كفتة انقلبت عليه|كفتة في العزايم|كفتة والفلوس|كفتة ضد عامر|كفتة أول يوم دوام|كفتة في السفر|كفتة لما يزعل'),
+'ya-comp':L('ياسر ومي: مين يحكم البيت؟|ياسر وكل ريال ضاع|أسوأ أيام ياسر|ياسر والأهل|ياسر لما يعصّب|ياسر والسلف|ياسر ينصح.. ويا ليته سكت|ياسر في الدوام|ياسر والهدايا|ياسر ومشاويره'),
+'ya-clip':L('ياسر قال أنا الرجال.. ومي ردت|ياسر استلف وما قدر يرجعها|ياسر نسي الموعد|ياسر وعد مي.. وتورط|ياسر خبّى الفاتورة|ياسر عنده حل لكل شي|ياسر اشترى الغلط|ياسر والمكالمة اللي كشفته|ياسر ما يعترف|ياسر دخل البيت بمفاجأة'),
+'kf-clip':L('كفتة أول يوم دوام.. وآخر يوم|كفتة لقى العزيمة قبل أهلها|كفتة ما يعرف يسكت|كفتة صار المدير|كفتة أكل أكل غيره|كفتة سواها.. وعامر تورط|كفتة يبي زيادة|كفتة ورقم الغلط|كفتة حلف ما يعيدها|كفتة والضيوف'),
+'sk-clip':L('شكش عنده خطة.. الله يستر|شكش فهمها غلط من البداية|شكش يشرح التكتيك|شكش صدّق الكذبة|شكش ضيّع المفتاح|شكش قرر يصير غني|شكش يسوق|شكش والسر|شكش قال لا تخافون|شكش بعد الخسارة'),
+'m2-clip':L('طلعوا البر أربعة.. ورجعوا ثلاثة|مين اللي دق الباب نص الليل؟|الشنطة اللي محد عرف صاحبها|لا أحد يفتح|الاتصال الأخير|سرقة قدام عيونهم|ضاعوا في البر|الغرفة المقفولة|شافوا شي غريب|رجع بعد ما اختفى'),
+'am-clip':L('عامر وعد أبوه.. وخرّبها|عامر كذب كذبة صغيرة وكبرت|عامر انكشف قدام الكل|عامر يبي يثبت نفسه|عامر دفع الثمن|عامر وأبوه وجهًا لوجه|عامر ضيّع الفرصة|عامر يدوّر عذر'),
+'sb-nw':L('يوم كامل مع شباب البومب: من الفجر لآخر الليل|أول ظهور لكل شخصية|تحدي لا تضحك: 20 موقف|عامر من الموسم 5 للموسم 14|خمّن وش صار بعدها؟|كل مرة سليمان نام فيها|مين أقوى رد في المسلسل؟|قاموس شباب البومب|لو صار الموقف معك وش تسوي؟|أغلى غلطات الشباب بالأرقام'),
+'sb-clip':L('اللحظة اللي انكشف فيها كل شي|الهوشة اللي قلبت الاستراحة|العزيمة اللي ما انتهت|خطة الشباب خربت|لما دخل أبو عامر|موقف ما ينتسى مع الضيوف|المقلب رجع عليهم|آخر واحد عرف السالفة')};
+const JM={b2:L('المدرسة|الشغل والوظايف|الكورة|البزران'),m1:L('العيلة|الأصحاب|السفر|الجوال والتقنية'),a1:L('المقالب|البيت|العزايم|الزواج'),m3:L('العيد والمناسبات|الفلوس|الجيران|البر')};
+const KM=L('غياب جماعي وأكثر|سيارة للبيع وأكثر|جمعة الحمولة وأكثر|عيدكم مبارك وأكثر|دواعي الشر وأكثر|مخ للبيع وأكثر|المحزناتي وأكثر|أقوى هوشات البيت|كل ورطات كفتة|عامر وسليمان|الاستراحة وأهلها|ياسر ومي|حلقات الدوام|حلقات البر|حلقات المقالب|حلقات الفلوس|حلقات الضيوف والعزايم|حلقات الكورة|حلقات البزران|حلقات السفر|شكش في كل حالاته|حلقات الجيران|أبو عامر معصّب|حلقات الأعراس');
+const GM=L('المدرسة|العيلة|المقالب|الفلوس|الشغل والوظايف|الأصحاب|البيت|الجيران|الكورة|السفر|العزايم|البر');
+const SI={kh:L('كلنا عندنا خوي مثل هذا 😂|لما الضيوف يطوّلون 😂|بيزنس إز بيزنس 🤑|خويك وقت الجد 😂|الكل يعرف إلا هو 😂|رد ما توقعه أحد 😂|سالفة بدأت بمزحة 😱'),sb:L('البزران استلموا عامر اليوم 😂|عامر اكتشف الكارثة 😱|آسفين يا الهلي 😂|لما الضيوف يطوّلون 😂|شنجل ومنجل عندنا 😂|كفو يا عامر 👏|أبوه دخل فجأة 😱'),a1:L('أمك إذا سمعت آخر المكالمة 😂|أبوي سأل سؤال واحد وانتهى الموضوع 😂|يا ليل أم المبزرة 😂|قصف الجبهات عندنا بالبيت 😂|أبو قلب نظيف فشّل أمه 😂|بيزنس إز بيزنس 🤑|مفاجأة غير متوقعة 😱|لا تكلم أمي الحين 😂'),b2:L('خويك اللي يعزمك وينسى محفظته 😂|سليمان الكسلان 😂|دور عامر وسليمان في جمعة العائلة 😂|أعذار ما تتصدق 😂|كفو يا عامر 👏|آسفين يا الهلي 😂'),m1:L('أول يوم دوام وآخر يوم 😂|المدير ما ضحك 😂|بيزنس إز بيزنس 🤑|العيلة كلها على راس عامر 😂|خوي المصايب 😂'),m3:L('جمعة العيلة ما تخلى من سالفة 😂|سليمان الكسلان 😂|هدية ما توقعها 😂|الجيران سمعوا كل شي 😂|عامر اكتشف الكارثة 😱'),be:L('قلت له لا تلمسه.. لمسه 😂|يعني فوق الهطافة خساير!! 😂|النهاية غير متوقعة 😱|كفو يا عامر 👏|شنجل ومنجل عندنا 😂'),am:L('كذبة صغيرة وكبرت 😱|عامر انكشف قدام الكل 😱|عامر يدوّر عذر 😂|كفو يا عامر 👏|عامر وأبوه.. الجولة الثانية 😂'),ya:L('عطني فلوسي يا ياسر 😂|الراتب نزل.. الراتب خلص 😂|مي قالت كلمة وحدة 😂|ياسر ما يعترف 😂|ياسر واللي في جيبه 😂'),kf:L('لا تعزم كفتة وانت مو جاهز 😂|لا أحد ياكل قبل كفتة 😂|كفتة حلف ما يعيدها 😂|كفتة صار المدير 😂|وظيفة رقم كم؟ 😂'),sk:L('حالنا بعد الخسارة 😂⚽|شكش عنده خطة.. الله يستر 😂|شكش فهمها غلط 😂|شكش صدّق الكذبة 😂|لا تعطون شكش المفتاح 😂'),m2:L('لا تفتح الباب 😱|سمعت الصوت؟ 😱|مين اللي ورا؟ 😱|كانوا أربعة 😱|لا تلتفت 😱')};
+const EV=['','رمضان متوقع حوالي 8 فبراير، فراجع المواعيد قبله. 22 فبراير يوم التأسيس: مناسب لحلقات التراث واللمّة.','عيد الفطر متوقع حوالي 9 أو 10 مارس: حلقات العيد وجمعة العيلة.','','عيد الأضحى متوقع حوالي 16 مايو: حلقات العزايم والعيلة.','موسم الإجازات: السفر والبر والاستراحة.','موسم الإجازات: السفر والبر والاستراحة.','قرب رجوع المدارس: ماراثون المدرسة وحلقات الدوام.','23 سبتمبر اليوم الوطني السعودي: جهّز له فيلم أو ماراثون.','','','نهاية السنة: أقوى 10 مواقف في 2027 على كل قناة.'];
+
+const D=d=>{const[a,b,c]=d.split('-');return new Date(Date.UTC(a,b-1,c))},iso=x=>x.toISOString().slice(0,10),addD=(d,n)=>{const x=D(d);x.setUTCDate(x.getUTCDate()+n);return iso(x)},wd=d=>D(d).getUTCDay(),dim=m=>new Date(Date.UTC(2027,m+1,0)).getUTCDate(),START='2027-01-01',W0='2027-01-03';
+const fd=(z,t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:z,...o}).formatToParts(t).reduce((a,x)=>(a[x.type]=x.value,a),{});
+const ZN={C:'Africa/Cairo',R:'Asia/Riyadh'};
+const loc=(t,z)=>{const q=fd(ZN[z],t,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});return{d:`${q.year}-${q.month}-${q.day}`,h:+q.hour,m:+q.minute}};
+const ts=(d,m)=>D(d).getTime()+(m-180)*6e4;
+const hm=o=>(o.h%12||12)+':'+p2(o.m)+(o.h<12?' ص':' م');
+const toTs=(d,h,z)=>{const[a,b]=h.split(':');let t=D(d).getTime()+(a*60+ +b-180)*6e4;if(z=='C'){const o=loc(t,'C'),w=D(o.d).getTime()+(o.h*60+o.m)*6e4;t+=D(d).getTime()+(a*60+ +b)*6e4-w}return t};
+const weekOf=d=>Math.floor((D(d)-D(W0))/6048e5),part=(a,i)=>i<0?a.at(i):a[i%a.length]+(i>=a.length?` ${Math.floor(i/a.length)+1}`:'');
+const cache={};
+function longs(d){if(cache[d])return cache[d];const o=[];if(d<START||d>'2027-12-31')return cache[d]=o;
+ const w=wd(d),m=+d.slice(5,7)-1,n=+d.slice(8),k=weekOf(d);
+ for(const c in EP){if(c=='be'&&w>4)continue;let e=n;if(c=='be'){e=0;for(let i=1;i<=n;i++)if(new Date(Date.UTC(2027,m,i)).getUTCDay()<5)e++}
+  o.push({id:c+'-ep',c,y:'ep',m:EP[c],ti:e>30?'أقوى حلقة في الشهر بثمبنيل جديد':`الموسم ${SEASON[c][m]} | الحلقة ${e}`})}
+ for(const[t,c,y]of WK[w]){let ti;if(y=='mar'){if(c=='kh')ti=part(KM,k*4+{1:2,3:3,5:4,6:5}[w]);else ti=k>=0&&k<4?JM[c][k]:k<0?(c=='a1'?'أقوى حلقات الموسم 11':'أقوى حلقات الموسم 10'):part(GM,k-4+{b2:0,m1:3,a1:6,m3:9}[c]);ti+=' | 10 حلقات مجمعة من شباب البومب'}
+  else{const a=T[c+'-'+y];let i=k;if(y=='clip'&&'ya kf sk m2'.includes(c))i=k*3+[0,0,1,1,2,0,2][w];ti=part(a,i);if(y=='film')ti+=' | فيلم شباب البومب';if(y=='court')ti='محكمة عامر | '+ti}
+  o.push({id:c+'-'+y,c,y,m:t,ti})}
+ if(d<'2027-01-17')o.push({id:'kf-tr',c:'kf',y:'ep',m:600,ti:'حلقة كاملة',x:'مرحلة انتقالية لحد 16 يناير'},{id:'m2-tr',c:'m2',y:'ep',m:660,ti:'حلقة كاملة',x:'مرحلة انتقالية لحد 16 يناير'});
+ return cache[d]=o}
+function linkFor(c,d,m,no){if(c=='kh'){for(let i=0;i<4;i++){const e=addD(d,-i),b=longs(e).filter(x=>x.c==c&&(no==1||x.y=='film')&&ts(e,x.m)<ts(d,m)).pop();if(b)return[b,e]}for(let i=0;i<8;i++){const e=addD(d,-i),b=longs(e).filter(x=>x.c==c&&ts(e,x.m)<ts(d,m)).pop();if(b)return[b,e]}return}for(let i=0;i<4;i++){const e=addD(d,-i),b=longs(e).find(x=>x.c==c&&(x.y=='film'||x.y=='mar')&&ts(e,x.m)<ts(d,m));if(b&&(b.y=='film'?(no==2||c=='be'):c=='a1'?no==2&&i%2==0:i%2==1))return[b,e]}
+ for(let i=0;i<8;i++){const e=addD(d,-i),b=longs(e).filter(x=>x.c==c&&x.y!='mar'&&ts(e,x.m)<ts(d,m)).pop();if(b)return[b,e]}}
+let S={mo:0,day:START,v:'day',tz:'C',by:'ch',ft:'',ch:''};try{Object.assign(S,{})}catch{}
+const today=()=>loc(Date.now(),S.tz).d;
+{const t=today();if(t>=START&&t<='2027-12-31'){S.day=t;S.mo=+t.slice(5,7)-1}}
+const store={},have={},conf={v:{}};let db=null,ready=false,unsub,cfgRef,dead='';
+const rec=(d,id)=>store[d]?.items?.[id]||{};
+const defT=(id,d,m)=>{let r=m;for(const x of(Array.isArray(conf.v[id])?[...conf.v[id]]:[]).sort((a,b)=>a.f<b.f?-1:1))if(x.f<=d&&Number.isFinite(x.t))r=x.t;return r};
+function items(d){const o=longs(d).map(x=>({...x}));
+ if(d>=START)for(const[m,c,n]of SH){const a=SI[c],i=(D(d)-D(START))/864e5;o.push({id:c+'-sh'+n,c,y:'sh',m,ti:a[(i*(c=='kh'||c=='sb'||c=='a1'?2:1)+n-1)%a.length],no:n})}
+ for(const x of o){x.bm=x.m;x.bt=x.ti;x.m=defT(x.id,d,x.m)}
+ for(const[id,r]of Object.entries(store[d]?.items||{}))if(r.ex&&!r.del&&CH[r.c]&&TY[r.y])o.push({id,c:r.c,y:r.y,m:r.t,ti:r.ti,ex:1});
+ for(const x of o){const r=rec(d,x.id);x.d=d;x.r=r;if(Number.isFinite(r.t))x.m=r.t;if(r.ti)x.ti=r.ti;x.done=r.s=='d';x.off=r.s=='x';x.ts=ts(d,x.m);x.late=!r.s&&x.ts<Date.now()}
+ return o.sort((a,b)=>a.m-b.m)}
+const days=()=>Array.from({length:dim(S.mo)},(_,i)=>`2027-${p2(S.mo+1)}-${p2(i+1)}`);
+const cnt=a=>{a=a.filter(x=>!x.off);return[a.filter(x=>x.done).length,a.length,a.filter(x=>x.late).length]},pc=([a,b])=>b?a/b*100:0;
+const dayN=d=>`${WD[wd(d)]} ${+d.slice(8)} ${MN[+d.slice(5,7)-1]}`;
+const tl=x=>{const a=loc(x.ts,S.tz);return hm(a)+(a.d!=x.d?' (بعد نص الليل)':'')};
+const av=(c,s)=>`<span class="av ${s||''}" style="background:${CH[c][2]}">${CH[c][1]}</span>`;
+function row(x,who){const o=S.tz=='C'?'R':'C',r=x.r,h=[];
+ if(x.done)h.push(`<span class="ok">اتنشر${Number.isFinite(r.at)?' '+hm(loc(r.at,S.tz))+(loc(r.at,S.tz).d!=x.d?'، '+dayN(loc(r.at,S.tz).d):''):''}</span>`);else if(r.s=='q')h.push('<span class="ok">متجدول على يوتيوب</span>');else if(x.off)h.push('ملغي');else if(x.late)h.push('<span class="late">فات ميعاده</span>');
+ if(x.x)h.push(x.x);if(x.c=='kh'&&x.y=='mar'&&!x.ex)h.push('ملف جديد: اختصر الحلقات ورتّبها بمقدمة، من غير رفع حلقة لوحدها');if('nw top court'.includes(x.y))h.push('<strong>تجربة جديدة</strong>');if(x.y=='sh'&&!x.ex){const l=linkFor(x.c,x.d,x.m,x.no);if(l){const t=rec(l[1],l[0].id).ti||l[0].ti;h.push('اربطه بـ: '+E(TY[l[0].y]+' «'+t+'»')+(l[1]!=x.d?'، '+WD[wd(l[1])]:''))}}
+ if(r.n)h.push('ملاحظة: '+E(r.n));if(/^https:\/\//.test(r.u||''))h.push(`<a href="${E(r.u)}" target="_blank" rel="noopener">افتح الفيديو</a>`);
+ const a=loc(x.ts,S.tz);
+ return`<div class="row ${x.off?'off':''}" data-d="${x.d}" data-i="${E(x.id)}"><button class="ck" aria-pressed="${x.done}" aria-label="اتنشر: ${E(CH[x.c][0]+' '+TY[x.y])}">${x.done?'✓':''}</button><div class="tm">${hm(a)}<small>${a.d!=x.d?'بعد نص الليل، ':''}${o=='R'?'السعودية':'القاهرة'} ${hm(loc(x.ts,o))}</small></div><span class="ty ${x.y}">${TY[x.y]}</span><div class="ti">${who?`<small><strong>${who}</strong></small>`:''}<b>${E(x.ti)}</b>${h.map(q=>`<small>${q}</small>`).join('')}</div><button class="ed" aria-label="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button></div>`}
+const big=x=>'film mar top court nw'.split(' ').includes(x.y),flt=a=>a.filter(x=>!S.ft||(S.ft=='big'?big(x):(S.ft=='sh')==(x.y=='sh')));
+function press(sel,on){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',on(b)))}
+function draw(){try{0}catch{}
+ const ds=days(),by={};ds.forEach(d=>by[d]=items(d));const all=Object.values(by).flat(),c=cnt(all);
+ $('tzC').setAttribute('aria-pressed',S.tz=='C');$('tzR').setAttribute('aria-pressed',S.tz=='R');
+ press('#months button',b=>+b.dataset.m==S.mo);press('.tabs button',b=>b.dataset.v==S.v);
+ $('sum').innerHTML=`<h2>${MN[S.mo]}</h2><p>${c[0]} من ${c[1]} اتنشروا${c[2]?`، و${c[2]} فات ميعادهم`:''}</p><div class="bar"><i style="width:${pc(c)}%"></i></div>`;
+ $('ev').textContent=EV[S.mo];$('ev').hidden=!EV[S.mo];
+ for(const v of['day','month','ch'])$('v'+v).hidden=S.v!=v;
+ drawNext();
+ if(S.v=='day'){const k=$('strip').scrollLeft;$('strip').innerHTML=ds.map(d=>{const q=cnt(by[d]);return`<button data-d="${d}" class="${q[1]&&q[0]==q[1]?'full':''}" aria-pressed="${d==S.day}" aria-label="${dayN(d)}">${WD[wd(d)].replace(/^ال/,'')}<b>${+d.slice(8)}</b></button>`}).join('');$('strip').scrollLeft=k;
+  const a=by[S.day]||items(S.day),q=cnt(a);$('dt').textContent=dayN(S.day);$('by').value=S.by;$('ft').value=S.ft;$('past').hidden=!q[2];
+  const f=flt(a);
+  $('list').innerHTML=!f.length?'<p>مفيش حاجة بالنوع ده في اليوم ده.</p>':S.by=='hr'?`<div class="grp">${f.map(x=>row(x,CH[x.c][0])).join('')}</div>`:Object.keys(CH).map(h=>{const g=f.filter(x=>x.c==h);if(!g.length)return'';const n=cnt(g);return`<section class="grp"><header>${av(h)}<h3>${CH[h][0]}</h3><span>${n[0]} من ${n[1]}</span></header>${g.map(x=>row(x)).join('')}</section>`}).join('')}
+ if(S.v=='month'){$('cal').innerHTML=WD.map(w=>`<span>${w.replace(/^ال/,'')}</span>`).join('')+'<i></i>'.repeat(wd(ds[0]))+ds.map(d=>{const q=cnt(by[d]),b=by[d].filter(big);return`<button data-d="${d}" class="${d==today()?'today':''}" aria-label="${dayN(d)}، ${q[0]} من ${q[1]}"><b>${+d.slice(8)}</b>${q[1]?`<span>${q[0]}/${q[1]}</span>`:''}${b.map(x=>`<em>${CH[x.c][0]}: ${TY[x.y]}</em>`).join('')}<div class="bar"><i style="width:${pc(q)}%"></i></div></button>`}).join('');$('big').innerHTML=`<div class="tool"><h2>المجمعة والأفلام في ${MN[S.mo]}</h2></div>`+ds.map(d=>{const g=by[d].filter(big);return g.length?`<section class="grp"><header><h3>${dayN(d)}</h3></header>${g.map(x=>row(x,CH[x.c][0])).join('')}</section>`:''}).join('')}
+ if(S.v=='ch'){$('chs').hidden=!!S.ch;$('chm').hidden=!S.ch;
+  if(!S.ch)$('chs').innerHTML=Object.keys(CH).map(h=>{const g=all.filter(x=>x.c==h),q=cnt(g),s=Object.keys(TY).map(y=>[g.filter(x=>x.y==y).length,TY[y]]).filter(x=>x[0]).map(x=>x[1]+' '+x[0]).join('، ');return`<button data-c="${h}">${av(h)}<span><b>${CH[h][0]}</b><small>${s}</small></span><span>${q[0]}/${q[1]}</span><div class="bar"><i style="width:${pc(q)}%"></i></div></button>`}).join('');
+  else $('chm').innerHTML=`<div class="tool">${av(S.ch)}<h2>${CH[S.ch][0]}، ${MN[S.mo]}</h2><a class="btn" style="line-height:42px;color:inherit" href="https://www.youtube.com/@${CH[S.ch][3]}" target="_blank" rel="noopener">افتح القناة</a><button class="btn" id="back">كل القنوات</button></div>`+ds.map(d=>{const g=by[d].filter(x=>x.c==S.ch);return g.length?`<section class="grp"><header><h3>${dayN(d)}</h3></header>${g.map(x=>row(x)).join('')}</section>`:''}).join('')}
+}
+let nx;function drawNext(){let d=today();if(d<START)d=START;nx=null;for(let i=0;i<3&&!nx&&d<='2027-12-31';i++,d=addD(d,1))nx=items(d).find(x=>!x.r.s&&x.ts>Date.now());
+ $('next').innerHTML=nx?`<span class="num">${tl(nx)}</span><p><strong>الجاي: ${TY[nx.y]} على ${CH[nx.c][0]}</strong><br><small>${E(nx.ti)}، ${dayN(nx.d)}</small></p><button id="gon">افتح اليوم</button>`:'<p>مفيش فيديو جاي.</p>'}
+const say=(t,undo)=>{const b=$('toast');b.hidden=false;b.firstElementChild.textContent=t;const u=b.lastElementChild;u.hidden=!undo;u.onclick=()=>{b.hidden=true;undo()};clearTimeout(say.t);say.t=setTimeout(()=>b.hidden=true,6000)};
+const chain={};
+const can=()=>{if(db&&ready&&!dead)return true;say(dead||(db===false?'الحفظ مش متاح هنا. افتح الداشبورد وإنت داخل بحسابك.':'لسه بيحمّل العلامات، جرّب بعد ثانية.'));return false};
+function save(d,patch){ // patch: {id:{حقول}}، والحقل الفاضي null
+ const cur=store[d]=JSON.parse(JSON.stringify(store[d]||{items:{}}));cur.items??={};for(const i in patch)cur.items[i]={...cur.items[i],...patch[i]};draw();
+ const ref=db.doc(`months/${d.slice(0,7)}/days/${d}`);
+ return chain[d]=(chain[d]||Promise.resolve()).then(async()=>{if(!have[d]){const s=await ref.get();have[d]=s.exists}if(have[d])await ref.update({items:patch});else{await ref.set({items:patch});have[d]=true}}).catch(e=>{say(e?.code=='invalid_argument'?'مش مسموح لك تعدّل هنا. اطلب صلاحية Contributor من صاحب الداشبورد.':'ما اتحفظش. اتأكد من النت وجرّب تاني.');resub()})}
+const old=(d,id,ks)=>Object.fromEntries(ks.map(k=>[k,rec(d,id)[k]??null]));
+function toggle(d,id){if(!can())return;const o=old(d,id,['s','at']),on=o.s!='d';save(d,{[id]:on?{s:'d',at:Date.now()}:{s:null,at:null}});say(on?'اتعلّم إنه اتنشر دلوقتي.':'اتشالت العلامة.',()=>save(d,{[id]:o}))}
+function status(t){$('status').hidden=!t;$('status').textContent=t}
+let tm;function resub(){unsub?.();if(!db)return;ready=false;const key='2027-'+p2(S.mo+1);clearTimeout(tm);tm=setTimeout(()=>status('العلامات لسه ما وصلتش. ممكن النت بطيء.'),10000);
+ unsub=db.collection(`months/${key}/days`).onSnapshot(s=>{for(const d in store)if(d.startsWith(key))delete store[d];s.docs.forEach(x=>{store[x.id]=x.data();if(!s.metadata.fromCache)have[x.id]=true});ready=true;clearTimeout(tm);status('نسخة للعرض: تقدر تجرّب كل الأزرار، والعلامات مش بتتحفظ.');draw()},e=>{clearTimeout(tm);dead='الاتصال بالحفظ وقف. اقفل الصفحة وافتحها تاني.';status(dead)})}
+let ek;function open(d,id,k){const x=id&&items(d).find(q=>q.id==id);ek={d,id:x?id:null};const r=x?.r||{},n=!x;
+ $('f-d').value=d;$('dh').textContent=n?'إضافة فيديو':`${CH[x.c][0]}: ${TY[x.y]}، ${dayN(d)}`;$('newf').hidden=!n;$('lt').textContent='الميعاد بتوقيت '+(S.tz=='C'?'القاهرة':'السعودية');
+ const a=x?loc(x.ts,S.tz):{h:20,m:0};$('f-ti').value=x?x.ti:'';$('f-t').value=p2(a.h)+':'+p2(a.m);$('f-s').value=r.s||'';$('fall').hidden=n||x.ex;$('f-all').checked=false;
+ const t=loc(Number.isFinite(r.at)?r.at:Date.now(),S.tz);$('f-ad').value=r.at?t.d:'';$('f-at').value=r.at?p2(t.h)+':'+p2(t.m):'';$('f-u').value=r.u||'';$('f-n').value=r.n||'';$('rst').textContent=x?.ex?'حذف':'رجّع الأصل';$('rst').hidden=n;
+ if(k)for(const i in k)if($(i))$(i)[$(i).type=='checkbox'?'checked':'value']=k[i];$('atf').hidden=$('f-s').value!='d';$('dlg').showModal()}
+$('f-ch').innerHTML=Object.keys(CH).map(c=>`<option value="${c}">${CH[c][0]}</option>`).join('');$('f-ty').innerHTML=Object.keys(TY).map(c=>`<option value="${c}">${TY[c]}</option>`).join('');
+$('f-s').onchange=()=>$('atf').hidden=$('f-s').value!='d';$('cls').onclick=()=>$('dlg').close();
+$('rst').onclick=()=>{if(!can())return;const{d,id}=ek,x=items(d).find(q=>q.id==id);$('dlg').close();if(x.ex){save(d,{[id]:{del:1}});say('اتحذف.',()=>save(d,{[id]:{del:null}}))}else{const o=old(d,id,['s','at','t','ti','u','n']);save(d,{[id]:{s:null,at:null,t:null,ti:null,u:null,n:null}});say('رجع للأصل.',()=>save(d,{[id]:o}))}};
+$('frm').onsubmit=async e=>{e.preventDefault();if(!can())return;const{d,id}=ek,x=id&&items(d).find(q=>q.id==id),v=i=>$(i).value.trim();
+ let m=Math.round((toTs(d,v('f-t'),S.tz)-D(d).getTime())/6e4)+180;if(+v('f-t').slice(0,2)<5)m+=1440;
+ const u=v('f-u');if(u&&!/^https:\/\//.test(u))return say('اللينك لازم يبدأ بـ https://');
+ const s=v('f-s')||null,p={s,at:s=='d'?(v('f-at')?toTs(v('f-ad')||d,v('f-at'),S.tz):x?.r.at??Date.now()):null,u:u||null,n:v('f-n')||null};
+ if(!x){if(!v('f-ti'))return say('اكتب عنوان الفيديو.');Object.assign(p,{ex:1,c:v('f-ch'),y:v('f-ty'),t:m,ti:v('f-ti')});const e2=v('f-d')||d;if(+v('f-t').slice(0,2)>4)p.t=Math.round((toTs(e2,v('f-t'),S.tz)-D(e2).getTime())/6e4)+180;$('dlg').close();save(e2,{['x'+Date.now().toString(36)]:p});return say('اتضاف يوم '+dayN(e2)+'.')}
+ if(m!=x.m)p.t=m;if(v('f-ti')!=x.ti)p.ti=v('f-ti')||null;
+ const all=$('f-all').checked&&!x.ex;if(all)p.t=null;$('dlg').close();save(d,{[id]:p});
+ if(all){try{const s=await cfgRef.get(),c=s.exists?JSON.parse(JSON.stringify(s.data())):{},a=(c[id]||[]).filter(q=>q.f<d);a.push({f:d,t:m});if(s.exists)await cfgRef.update({[id]:a});else await cfgRef.set({[id]:a});say('الميعاد اتغير من اليوم ده وكل اللي بعده.')}catch{say('الميعاد العام ما اتحفظش. جرّب تاني.')}}else say('اتحفظ.')};
+const setDay=d=>{const m=+d.slice(5,7)-1,c=m!=S.mo;S.day=d;S.mo=m;S.v='day';if(c&&db)resub();draw();center()};
+const center=()=>{const b=document.querySelector('#strip [aria-pressed=true]'),s=$('strip');if(b)s.scrollLeft+=b.getBoundingClientRect().left-s.getBoundingClientRect().left-s.clientWidth/2+26};
+$('months').innerHTML=MN.map((m,i)=>`<button data-m="${i}">${m}</button>`).join('');
+$('months').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;if(m==S.mo)return;S.mo=m;const t=today();S.day=+t.slice(5,7)-1==m&&t.startsWith('2027')?t:`2027-${p2(m+1)}-01`;if(db)resub();draw();center()};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;S.ch='';draw();if(S.v=='day')center()}};
+$('tzC').onclick=()=>{S.tz='C';draw()};$('tzR').onclick=()=>{S.tz='R';draw()};
+$('by').onchange=e=>{S.by=e.target.value;draw()};$('ft').onchange=e=>{S.ft=e.target.value;draw()};
+$('add').onclick=()=>open(S.day);
+$('strip').onclick=$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b)setDay(b.dataset.d)};
+$('chs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.ch=b.dataset.c;draw()}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id=='gon')nx&&setDay(nx.d);if(t.id=='back'){S.ch='';draw()}const r=t.closest('.row');if(r){if(t.classList.contains('ck'))toggle(r.dataset.d,r.dataset.i);else open(r.dataset.d,r.dataset.i)}});
+$('past').onclick=()=>{if(!can())return;const a=items(S.day).filter(x=>x.late),d=S.day,o={},p={};a.forEach(x=>{o[x.id]=old(d,x.id,['s','at']);p[x.id]={s:'d',at:x.ts}});save(d,p);say(`${a.length} اتعلّموا إنهم اتنشروا في ميعادهم.`,()=>save(d,o))};
+$('copy').onclick=async()=>{const t=dayN(S.day)+' (بتوقيت '+(S.tz=='C'?'القاهرة':'السعودية')+')\n'+flt(items(S.day)).filter(x=>!x.off).map(x=>`${x.done?'✓ ':''}${tl(x)} | ${CH[x.c][0]} | ${TY[x.y]} | ${x.ti}`).join('\n');try{await navigator.clipboard.writeText(t);say('جدول اليوم اتنسخ.')}catch{say('النسخ مش مسموح هنا.')}};
+const boot=h=>{if(h?.S)Object.assign(S,h.S);draw();center();if(h?.k)open(h.k.d,h.k.id,h.f)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,...($('dlg').open?{k:ek,f:Object.fromEntries([...$('frm').querySelectorAll('[id^=f-]')].map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]))}:{})}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+setInterval(()=>{if(!$('dlg').open&&!document.hidden)draw()},60000);
+{const M={},H={};const mg=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?mg(o[k]||{},b[k]):b[k];return o};
+const sn=p=>({id:p.split('/').pop(),exists:p in M,data:()=>M[p],metadata:{fromCache:false}}),fire=()=>Object.values(H).forEach(f=>f());let hk=0;const sub=g=>{const k=hk++;H[k]=g;setTimeout(g);return()=>delete H[k]};
+db={doc:p=>({get:async()=>sn(p),set:async v=>{M[p]=v;fire()},update:async v=>{M[p]=mg(M[p],v);fire()},onSnapshot:f=>sub(()=>f(sn(p)))}),collection:c=>({onSnapshot:f=>sub(()=>f({docs:Object.keys(M).filter(p=>p.startsWith(c+'/')).map(sn),metadata:{fromCache:false}}))})};
+cfgRef=db.doc('config/times');cfgRef.onSnapshot(s=>{conf.v=s.exists?s.data():{};draw()});resub()}
+}</script></body></html>
